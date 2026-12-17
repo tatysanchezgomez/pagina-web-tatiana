@@ -1,0 +1,38 @@
+/* Opciones de tipografía. Se eligen con el selector de abajo a la izquierda (data-fuente="0" es la original).
+   Cuando se elija una, se pasa al CSS principal y se borra este archivo y el selector. */
+@font-face { font-family: "Satoshi"; src: url("fonts/Satoshi-300.woff2") format("woff2"); font-weight: 300; font-style: normal; font-display: swap; }
+@font-face { font-family: "Satoshi"; src: url("fonts/Satoshi-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Satoshi"; src: url("fonts/Satoshi-500.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Satoshi"; src: url("fonts/Satoshi-700.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Satoshi"; src: url("fonts/Satoshi-900.woff2") format("woff2"); font-weight: 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Plus Jakarta Sans"; src: url("fonts/PlusJakartaSans-Variable.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: "Manrope"; src: url("fonts/Manrope-Variable.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: "Outfit"; src: url("fonts/Outfit-Variable.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Fraunces"; src: url("fonts/Fraunces-Variable.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Fraunces"; src: url("fonts/Fraunces-Italic-Variable.woff2") format("woff2"); font-weight: 100 900; font-style: italic; font-display: swap; }
+@font-face { font-family: "Instrument Serif"; src: url("fonts/InstrumentSerif-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Instrument Serif"; src: url("fonts/InstrumentSerif-Italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Bricolage Grotesque"; src: url("fonts/BricolageGrotesque-Variable.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+
+html[data-fuente]:not([data-fuente="0"]) :is(body, button, input, textarea, select) { font-family: var(--ft), system-ui, sans-serif; }
+html[data-fuente]:not([data-fuente="0"]) :is(h1, h2, h3, h4, .marca, .cifra) { font-family: var(--fh), var(--ft), system-ui, sans-serif; font-weight: var(--hw, 700); letter-spacing: var(--hls, -0.03em); }
+html[data-fuente]:not([data-fuente="0"]) .marca small { font-family: var(--ft), system-ui, sans-serif; letter-spacing: 0; }
+
+html[data-fuente="1"] { --ft: "Satoshi"; --fh: "Satoshi"; }
+html[data-fuente="2"] { --ft: "Plus Jakarta Sans"; --fh: "Plus Jakarta Sans"; }
+html[data-fuente="3"] { --ft: "Manrope"; --fh: "Manrope"; }
+html[data-fuente="4"] { --ft: "Outfit"; --fh: "Outfit"; --hw: 600; }
+html[data-fuente="5"] { --ft: "Satoshi"; --fh: "Fraunces"; --hw: 500; --hls: -0.02em; }
+html[data-fuente="6"] { --ft: "Satoshi"; --fh: "Instrument Serif"; --hw: 400; --hls: -0.01em; }
+html[data-fuente="7"] { --ft: "Satoshi"; --fh: "Bricolage Grotesque"; --hw: 700; --hls: -0.035em; }
+/* Los titulares serif se ven más pequeños a igual tamaño: se compensa un poco */
+html[data-fuente="6"] h1 { font-size: clamp(42px, 5.4vw, 68px); }
+html[data-fuente="6"] h2 { font-size: clamp(34px, 4.2vw, 54px); }
+
+.sel-fuente { position: fixed; left: 14px; bottom: 14px; z-index: 60; display: flex; flex-direction: column; gap: 8px; padding: 10px 12px; max-width: calc(100vw - 28px);
+  background: rgba(255, 255, 255, .95); border: 1px solid rgba(0, 0, 0, .12); border-radius: 16px; box-shadow: 0 10px 30px -12px rgba(0, 0, 0, .3); font: 13px/1.3 system-ui, sans-serif; color: #2c2a27; }
+.sel-fuente b { font-weight: 700; }
+.sel-fuente .nombre { color: #5e5a54; }
+.sel-fuente .fila { display: flex; gap: 6px; flex-wrap: wrap; }
+.sel-fuente button { font: inherit; cursor: pointer; border: 1px solid rgba(0, 0, 0, .18); background: #fff; color: inherit; border-radius: 999px; min-width: 34px; height: 32px; padding: 0 10px; }
+.sel-fuente button[aria-pressed="true"] { background: #2c2a27; color: #fff; border-color: #2c2a27; }

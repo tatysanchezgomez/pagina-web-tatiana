@@ -1,0 +1,31 @@
+/* Selector temporal de tipografías. */
+(function () {
+  var NOMBRES = ["Original", "Satoshi", "Plus Jakarta Sans", "Manrope", "Outfit", "Satoshi + Fraunces (serif)", "Satoshi + Instrument Serif (serif)", "Satoshi + Bricolage Grotesque"];
+  var clave = "fuente-elegida", actual = "1";
+  try { actual = localStorage.getItem(clave) || "1"; } catch (e) {}
+  if (!NOMBRES[+actual]) actual = "1";
+  var h = document.documentElement;
+  h.setAttribute("data-fuente", actual);
+  document.addEventListener("DOMContentLoaded", function () {
+    var caja = document.createElement("div");
+    caja.className = "sel-fuente";
+    caja.innerHTML = '<div><b>Fuente</b> · <span class="nombre"></span></div><div class="fila"></div>';
+    var fila = caja.querySelector(".fila"), nom = caja.querySelector(".nombre");
+    NOMBRES.forEach(function (n, i) {
+      var b = document.createElement("button");
+      b.type = "button"; b.textContent = i === 0 ? "Orig." : String(i); b.title = n;
+      b.addEventListener("click", function () {
+        actual = String(i); h.setAttribute("data-fuente", actual);
+        try { localStorage.setItem(clave, actual); } catch (e) {}
+        pintar();
+      });
+      fila.appendChild(b);
+    });
+    function pintar() {
+      nom.textContent = NOMBRES[+actual];
+      Array.prototype.forEach.call(fila.children, function (b, i) { b.setAttribute("aria-pressed", String(i === +actual)); });
+    }
+    pintar();
+    document.body.appendChild(caja);
+  });
+})();
