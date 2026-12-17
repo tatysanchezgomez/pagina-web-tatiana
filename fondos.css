@@ -1,0 +1,45 @@
+/* Opciones de fondo (puntitos + color difuminado). Se elige con el selector de abajo a la izquierda.
+   data-fondo="0" es el fondo original. Cuando se elija uno, se pasa al CSS principal y se borra este archivo. */
+html[data-fondo]:not([data-fondo="0"]) body { background-color: var(--fb-base); background-image: none; }
+html[data-fondo]:not([data-fondo="0"]) body::before {
+  content: ""; position: fixed; inset: 0; z-index: -2; pointer-events: none; background: var(--fb-glows);
+}
+html[data-fondo]:not([data-fondo="0"]) body::after {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background-image: radial-gradient(var(--fb-dot) 1.3px, transparent 1.7px); background-size: 24px 24px;
+}
+html[data-fondo]:not([data-fondo="0"]) .hero { background: none !important; }
+html[data-fondo]:not([data-fondo="0"]) .hero::before { display: none; }
+html[data-fondo]:not([data-fondo="0"]) #proyectos { background: rgba(255, 255, 255, 0.3) !important; }
+
+/* ---------- Azul pastel ---------- */
+html[data-paleta="azul"][data-fondo="1"] { --fb-base: #f7fbfe; --fb-dot: rgba(79, 144, 198, .30);
+  --fb-glows: radial-gradient(60% 55% at 50% 6%, rgba(150, 200, 240, .75), transparent 72%); }
+html[data-paleta="azul"][data-fondo="2"] { --fb-base: #f6fafe; --fb-dot: rgba(79, 144, 198, .30);
+  --fb-glows: radial-gradient(45% 45% at 14% 10%, rgba(143, 195, 234, .75), transparent 72%), radial-gradient(45% 45% at 90% 30%, rgba(176, 190, 245, .65), transparent 72%); }
+html[data-paleta="azul"][data-fondo="3"] { --fb-base: #f9fbfd; --fb-dot: rgba(79, 144, 198, .28);
+  --fb-glows: radial-gradient(50% 45% at 50% 18%, rgba(150, 200, 240, .65), transparent 72%), radial-gradient(40% 40% at 88% 88%, rgba(250, 214, 196, .7), transparent 72%), radial-gradient(40% 40% at 10% 92%, rgba(255, 236, 190, .6), transparent 72%); }
+html[data-paleta="azul"][data-fondo="4"] { --fb-base: #f1f8fd; --fb-dot: rgba(60, 125, 180, .30);
+  --fb-glows: linear-gradient(180deg, rgba(160, 205, 240, .8) 0%, rgba(200, 228, 247, .35) 40%, transparent 70%); }
+html[data-paleta="azul"][data-fondo="5"] { --fb-base: #f5f9fd; --fb-dot: rgba(79, 144, 198, .28);
+  --fb-glows: radial-gradient(75% 50% at 50% 108%, rgba(120, 180, 230, .75), transparent 72%), radial-gradient(50% 35% at 50% 0%, rgba(190, 220, 245, .6), transparent 72%); }
+
+/* ---------- Verde salvia ---------- */
+html[data-paleta="calm"][data-fondo="1"] { --fb-base: #f6f2ea; --fb-dot: rgba(107, 127, 110, .32);
+  --fb-glows: radial-gradient(60% 55% at 50% 6%, rgba(167, 184, 167, .65), transparent 72%); }
+html[data-paleta="calm"][data-fondo="2"] { --fb-base: #f6f2ea; --fb-dot: rgba(107, 127, 110, .32);
+  --fb-glows: radial-gradient(45% 45% at 14% 10%, rgba(167, 184, 167, .7), transparent 72%), radial-gradient(45% 45% at 90% 30%, rgba(222, 208, 186, .75), transparent 72%); }
+html[data-paleta="calm"][data-fondo="3"] { --fb-base: #f8f4ec; --fb-dot: rgba(107, 127, 110, .30);
+  --fb-glows: radial-gradient(50% 45% at 50% 18%, rgba(167, 184, 167, .6), transparent 72%), radial-gradient(40% 40% at 88% 88%, rgba(243, 217, 204, .85), transparent 72%), radial-gradient(40% 40% at 10% 92%, rgba(240, 228, 190, .6), transparent 72%); }
+html[data-paleta="calm"][data-fondo="4"] { --fb-base: #f3f0e8; --fb-dot: rgba(85, 105, 90, .30);
+  --fb-glows: linear-gradient(180deg, rgba(167, 184, 167, .75) 0%, rgba(205, 216, 203, .35) 40%, transparent 70%); }
+
+/* ---------- Selector (solo para elegir) ---------- */
+.sel-fondo { position: fixed; left: 14px; bottom: 14px; z-index: 60; display: flex; flex-direction: column; gap: 8px; padding: 10px 12px; max-width: calc(100vw - 28px);
+  background: rgba(255, 255, 255, .94); border: 1px solid rgba(0, 0, 0, .12); border-radius: 16px; box-shadow: 0 10px 30px -12px rgba(0, 0, 0, .3); font: 13px/1.3 system-ui, sans-serif; color: #2c2a27; }
+.sel-fondo b { font-weight: 700; }
+.sel-fondo .fila { display: flex; gap: 6px; flex-wrap: wrap; }
+.sel-fondo button { font: inherit; cursor: pointer; border: 1px solid rgba(0, 0, 0, .18); background: #fff; color: inherit; border-radius: 999px; min-width: 34px; height: 32px; padding: 0 10px; }
+.sel-fondo button[aria-pressed="true"] { background: #2c2a27; color: #fff; border-color: #2c2a27; }
+.sel-fondo .nombre { color: #5e5a54; }
+html[data-paleta="calm"][data-fondo]:not([data-fondo="0"]) .top { background: rgba(250, 247, 242, 0.35); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
