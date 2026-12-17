@@ -1,0 +1,95 @@
+# Memoria del proyecto
+
+Landing freelance de Tatiana Sánchez Gómez.
+
+Este documento explica qué es el proyecto, qué ofrece Tatiana, cómo trabaja y en qué punto está la web.
+
+## Quién es
+
+Soy Tatiana Sánchez Gómez y vivo en Madrid.
+
+Llevo más de 8 años en finanzas: facturación, contabilidad, provisiones, cierre mensual y control de gestión. En los últimos años me he centrado en automatizar procesos financieros con herramientas de Microsoft (Power Automate, Power Query, Copilot Studio) y con Make e IA.
+
+- **Trabajo actual:** analista de datos financieros en NTT DATA Europe & Latam, desde julio de 2025.
+- **En paralelo:** consultora freelance de automatización de procesos para pequeños negocios.
+- **Horario:** trabajo en NTT DATA de 9 a 18, así que el freelance va por las tardes. Las llamadas con clientes son a partir de las 18:30.
+
+No exagero mi experiencia. Donde falta un dato, lo dejo marcado como pendiente.
+
+## Qué ofrezco
+
+Automatizo la facturación, los presupuestos y el papeleo administrativo de pequeños negocios para que dejen de perder horas.
+
+Servicios:
+
+1. **Facturación automatizada:** que las facturas se registren y se ordenen sin copiar los datos a mano.
+2. **Presupuestos:** preparar presupuestos sin repetir a mano los mismos datos.
+3. **Papeleo administrativo:** registro de facturas de proveedores y tareas administrativas que se repiten cada semana.
+4. **Informes y datos:** en preparación. Power BI y Looker todavía no tienen un proyecto que enseñar.
+
+## Para quién
+
+Para pequeños negocios que llevan el papeleo a mano: facturas, presupuestos y administración. Por ejemplo, tiendas y comercios locales que apuntan o registran las cosas a mano y dedican horas cada semana a tareas repetitivas.
+
+## Método de trabajo
+
+Lo explico en cuatro pasos, en lenguaje normal:
+
+1. **Mapear el negocio.** Miro cómo se hacen hoy las facturas, los presupuestos y el papeleo: quién lo hace, con qué herramientas y cuánto tiempo lleva.
+2. **Encontrar dónde se pierde dinero.** Busco las tareas que más horas cuestan, los errores y los retrasos.
+3. **Ponerle precio.** Calculo cuánto cuesta cada pérdida en euros al mes, con las horas y los datos del propio negocio.
+4. **Atacar primero la pérdida más grande.** Empiezo por la tarea que más cuesta, no por la más vistosa.
+
+Primero se mapea el proceso y después se automatiza, porque automatizar el desorden solo lo acelera. Prefiero soluciones sencillas y baratas de mantener, aprovechando las herramientas que el cliente ya tiene.
+
+## Tres fases
+
+| Fase | Qué es | Precio |
+|---|---|---|
+| 1. Piloto | Un piloto acotado, de una semana, sobre la tarea administrativa que más horas cuesta | 2.000 € (nunca gratis) |
+| 2. Proyecto completo | Si el piloto funciona, se extiende a la facturación, los presupuestos y el papeleo. El precio se define con lo que se haya medido en el piloto | Se define después del piloto |
+| 3. Cuota mensual | Mantenimiento y seguimiento del sistema cuando ya está funcionando | 300–800 €/mes |
+
+Las entregas son en una semana, con plantillas y demos reutilizables.
+
+## Casos
+
+- **Registro de facturas de proveedores de una tienda en Madrid: de 5 horas a 1.** Es el único caso con un resultado medido en cifras. Las facturas llegan, se ordenan, se leen, se revisan y pasan al sistema del negocio.
+- **Negocio de chuches y bebidas automatizado.** Agente de pedidos por WhatsApp para un local de chuches y bebidas. El pedido se prepara a partir del mensaje y se confirma antes de enviarlo al proveedor. No hay un resultado en horas o en euros medido para este proyecto.
+  - *Nota:* hay que confirmar si este negocio es la misma tienda de Madrid del caso anterior. Hasta confirmarlo, la web los presenta como dos proyectos.
+- **La aplicación creada.** Está en la lista de proyectos, pero falta el detalle de qué hace. No se describen funciones ni resultados que no estén confirmados.
+- **Power BI y Looker.** En preparación. Todavía no hay proyectos que enseñar.
+
+## La web
+
+**Objetivo:** que un pequeño negocio entienda qué hago, vea el caso real y reserve una llamada por la tarde.
+
+**Secciones, en orden:**
+
+1. Navegación fija: Servicios, View my work, Herramientas, Let's connect y el botón «Reservar una llamada».
+2. Cabecera: nombre, titular, botones «View my work» y «Let's connect», y el hueco para la foto.
+3. Vídeo de presentación (hueco).
+4. Servicios («En qué ayudo»): cuatro tarjetas con etiquetas, y debajo las tres fases con sus precios.
+5. View my work («Mis proyectos»): los tres casos y los huecos de Power BI y Looker.
+6. Herramientas: agrupadas por tipo, sacadas de mi perfil profesional.
+7. Let's connect: botón para reservar una llamada, horario de tarde y huecos para email y LinkedIn.
+8. Pie de página.
+
+**Dos versiones de diseño, con el mismo contenido:**
+
+- `index.html`: versión azul pastel, inspirada en la landing de Lawrence.
+- `index_calm.html`: versión Calm Kit, en verde salvia y marfil.
+
+La guía de estilo de las dos versiones está en [DISENO.md](DISENO.md).
+
+## Pendiente
+
+- Foto de Tatiana.
+- Vídeo de presentación.
+- Email de contacto.
+- Enlace de LinkedIn.
+- Enlace para reservar la llamada (ahora el botón apunta a `#`).
+- Detalle de «La aplicación creada».
+- Confirmar si el negocio de chuches y bebidas es la misma tienda de Madrid.
+- Proyectos de Power BI y Looker.
+- Elegir entre la versión azul y la versión Calm Kit.
