@@ -71,17 +71,12 @@ Las entregas son en una semana, con plantillas y demos reutilizables.
 3. Vídeo de presentación (hueco).
 4. Servicios («En qué ayudo»): cuatro tarjetas con etiquetas, y debajo las tres fases con sus precios.
 5. View my work («Mis proyectos»): los tres casos y los huecos de Power BI y Looker.
-   - Justo debajo, «Caso real»: el flujo interactivo de las facturas (Drive → Gemini → Sheets → Excel → aprobación → Odoo), con escenario «Todo correcto» y «Hay un error». Está en `#caso-facturas`, en las dos versiones.
+   - La tarjeta de Tienda Mundo Azucarado enlaza a `caso-facturas.html`: el caso real con el flujo interactivo de las facturas (Drive → Gemini → Sheets → Excel → aprobación → Odoo), con escenario «Todo correcto» y «Hay un error».
 6. Herramientas: agrupadas por tipo, sacadas de mi perfil profesional.
 7. Let's connect: botón para reservar una llamada, horario de tarde y huecos para email y LinkedIn.
 8. Pie de página.
 
-**Dos versiones de diseño, con el mismo contenido:**
-
-- `index.html`: versión azul pastel, inspirada en la landing de Lawrence.
-- `index_calm.html`: versión Calm Kit, en verde salvia y marfil.
-
-La guía de estilo de las dos versiones está en [DISENO.md](DISENO.md).
+**Diseño:** una sola versión, azul pastel, con fondo degradado difuminado y puntitos. Las páginas son `index.html` y `caso-facturas.html`. La guía de estilo está en [DISENO.md](DISENO.md). La versión verde (Calm Kit) se descartó y se borró.
 
 ## Pendiente
 
@@ -94,4 +89,3 @@ La guía de estilo de las dos versiones está en [DISENO.md](DISENO.md).
 - Proyectos de Power BI y Looker.
 - Confirmar que el paso «Comparación con el maestro de precios» cuelga de Google Sheets en el flujo real.
 - Confirmar con el cliente que puede aparecer su nombre (Tienda Mundo Azucarado) en la web.
-- Elegir entre la versión azul y la versión Calm Kit.
