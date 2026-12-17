@@ -94,5 +94,5 @@ La guía de estilo de las dos versiones está en [DISENO.md](DISENO.md).
 - Confirmar si el negocio de chuches y bebidas es la misma tienda de Madrid.
 - Proyectos de Power BI y Looker.
 - Confirmar que el paso «Comparación con el maestro de precios» cuelga de Google Sheets en el flujo real.
-- Decidir si se nombra al cliente (Mundo Azucarado) en el caso; ahora la web dice «tienda de Madrid».
+- Decidir si se nombra al cliente (Mundo Azucarado) en el caso; la web ya nombra a Tienda Mundo Azucarado.
 - Elegir entre la versión azul y la versión Calm Kit.
