@@ -32,6 +32,8 @@ html[data-marca="4"] .marca .n2 { display: none; }
 html[data-marca="5"] .marca .mono { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; border: 1.5px solid #8fc3ea; color: #fff; font-family: "Fraunces", Georgia, serif; font-weight: 500; font-size: 19px; letter-spacing: .02em; }
 html[data-marca="5"] .marca .nombre { font-family: "Cabinet Grotesk", system-ui, sans-serif; font-weight: 800; font-size: 19px; line-height: 1.2; letter-spacing: -0.01em; }
 
+html[data-marca="5"] .marca .n2 { display: none; }
+
 /* Móvil: se acorta el nombre para que quepa junto al botón */
 @media (max-width: 960px) {
   html[data-marca]:not([data-marca="0"]) .marca small { display: none; }

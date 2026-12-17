@@ -1,9 +1,9 @@
 /* Selector temporal de la marca de la cabecera. */
 (function () {
   var NOMBRES = ["Original (Tatiana.)", "Editorial (Erode)", "Clash Display, mayúsculas", "Dos líneas (Fraunces + Satoshi)", "Firma (Allura)", "Monograma TS (Cabinet Grotesk)"];
-  var clave = "marca-elegida", actual = "1";
-  try { actual = localStorage.getItem(clave) || "1"; } catch (e) {}
-  if (!NOMBRES[+actual]) actual = "1";
+  var clave = "marca-elegida", actual = "5";
+  try { actual = localStorage.getItem(clave) || "5"; } catch (e) {}
+  if (!NOMBRES[+actual]) actual = "5";
   var h = document.documentElement;
   h.setAttribute("data-marca", actual);
   document.addEventListener("DOMContentLoaded", function () {
