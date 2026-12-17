@@ -71,6 +71,7 @@ Las entregas son en una semana, con plantillas y demos reutilizables.
 3. Vídeo de presentación (hueco).
 4. Servicios («En qué ayudo»): cuatro tarjetas con etiquetas, y debajo las tres fases con sus precios.
 5. View my work («Mis proyectos»): los tres casos y los huecos de Power BI y Looker.
+   - Justo debajo, «Caso real»: el flujo interactivo de las facturas (Drive → Gemini → Sheets → Excel → aprobación → Odoo), con escenario «Todo correcto» y «Hay un error». Está en `#caso-facturas`, en las dos versiones.
 6. Herramientas: agrupadas por tipo, sacadas de mi perfil profesional.
 7. Let's connect: botón para reservar una llamada, horario de tarde y huecos para email y LinkedIn.
 8. Pie de página.
@@ -92,4 +93,6 @@ La guía de estilo de las dos versiones está en [DISENO.md](DISENO.md).
 - Detalle de «La aplicación creada».
 - Confirmar si el negocio de chuches y bebidas es la misma tienda de Madrid.
 - Proyectos de Power BI y Looker.
+- Confirmar que el paso «Comparación con el maestro de precios» cuelga de Google Sheets en el flujo real.
+- Decidir si se nombra al cliente (Mundo Azucarado) en el caso; ahora la web dice «tienda de Madrid».
 - Elegir entre la versión azul y la versión Calm Kit.
