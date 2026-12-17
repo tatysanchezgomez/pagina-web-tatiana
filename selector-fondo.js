@@ -30,6 +30,12 @@
       nom.textContent = NOMBRES[+actual];
       Array.prototype.forEach.call(fila.children, function (b, i) { b.setAttribute("aria-pressed", String(i === +actual)); });
     }
+    var ruta = location.pathname.split("/").pop() || "index.html";
+    var otra = paleta === "azul" ? ruta.replace(/\.html$/, "_calm.html") : ruta.replace(/_calm\.html$/, ".html");
+    var enl = document.createElement("a");
+    enl.href = otra; enl.textContent = paleta === "azul" ? "Ver la versión verde →" : "Ver la versión azul →";
+    enl.style.cssText = "color:#2c2a27;font-weight:700;text-decoration:underline;";
+    caja.appendChild(enl);
     pintar();
     document.body.appendChild(caja);
   });
