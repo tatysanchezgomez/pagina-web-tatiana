@@ -2,11 +2,11 @@
 (function () {
   var tag = document.currentScript, paleta = (tag && tag.getAttribute("data-paleta")) || "azul";
   var NOMBRES = {
-    azul: ["Original", "Azul niebla", "Azul doble", "Azul y melocotón", "Cielo", "Azul abajo"],
+    azul: ["Original", "Azul niebla", "Azul doble", "Azul y melocotón", "Cielo", "Azul abajo", "Degradado de tu imagen"],
     calm: ["Original", "Salvia niebla", "Salvia doble", "Salvia y melocotón", "Bruma verde", "Verde abajo"]
   }[paleta];
   var clave = "fondo-" + paleta, actual = "0";
-  try { actual = localStorage.getItem(clave) || "0"; } catch (e) {}
+  try { actual = localStorage.getItem(clave) || (paleta === "azul" ? "6" : "0"); } catch (e) { if (paleta === "azul") actual = "6"; }
   if (!NOMBRES[+actual]) actual = "0";
   var h = document.documentElement;
   h.setAttribute("data-paleta", paleta);
