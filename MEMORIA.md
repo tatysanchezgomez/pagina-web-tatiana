@@ -56,7 +56,7 @@ Las entregas son en una semana, con plantillas y demos reutilizables.
 
 - **Registro de facturas de proveedores de una tienda en Madrid: de 5 horas a 1.** Es el único caso con un resultado medido en cifras. Las facturas llegan, se ordenan, se leen, se revisan y pasan al sistema del negocio.
 - **Negocio de chuches y bebidas automatizado.** Agente de pedidos por WhatsApp para un local de chuches y bebidas. El pedido se prepara a partir del mensaje y se confirma antes de enviarlo al proveedor. No hay un resultado en horas o en euros medido para este proyecto.
-  - *Nota:* hay que confirmar si este negocio es la misma tienda de Madrid del caso anterior. Hasta confirmarlo, la web los presenta como dos proyectos.
+  - *Nota:* confirmado por Tatiana: es la misma tienda (Tienda Mundo Azucarado). La web aún los presenta como dos proyectos.
 - **La aplicación creada.** Está en la lista de proyectos, pero falta el detalle de qué hace. No se describen funciones ni resultados que no estén confirmados.
 - **Power BI y Looker.** En preparación. Todavía no hay proyectos que enseñar.
 
@@ -91,7 +91,6 @@ La guía de estilo de las dos versiones está en [DISENO.md](DISENO.md).
 - Enlace de LinkedIn.
 - Enlace para reservar la llamada (ahora el botón apunta a `#`).
 - Detalle de «La aplicación creada».
-- Confirmar si el negocio de chuches y bebidas es la misma tienda de Madrid.
 - Proyectos de Power BI y Looker.
 - Confirmar que el paso «Comparación con el maestro de precios» cuelga de Google Sheets en el flujo real.
 - Confirmar con el cliente que puede aparecer su nombre (Tienda Mundo Azucarado) en la web.
