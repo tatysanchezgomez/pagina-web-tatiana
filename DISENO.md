@@ -96,7 +96,7 @@ Monograma «TS» en un círculo de 48 px con borde `#8fc3ea` (Fraunces 500, 19 p
 | Botón | Reposo | Al pasar el ratón |
 |---|---|---|
 | Principal | Fondo `#3f7fb3`, texto blanco, píldora, 13 × 24 px de relleno, peso 600 | Fondo `#336b9a`, sube 2 px |
-| Secundario («Let's connect») | Fondo blanco, texto `#15304f`, borde `#d9e7f3`, sin sombra | Fondo `#f2f8fd` |
+| Secundario («Hablemos») | Fondo blanco, texto `#15304f`, borde `#d9e7f3`, sin sombra | Fondo `#f2f8fd` |
 | Barra superior («Reservar una llamada») | Fondo `#4f90c6`, texto blanco, 10 × 18 px, 15 px | Fondo `#5f9fd2` |
 | Enlace con flecha («Ver casos →») | Texto `#2d5f8a`, peso 600 | La flecha se desplaza 4 px a la derecha |
 
@@ -121,7 +121,7 @@ Transición de los botones: 0,25 s, curva `ease`.
 
 - Barra fija arriba, fondo `rgba(21, 48, 79, 0.96)` con desenfoque de 14 px, altura 80 px.
 - Marca «Tatiana.» a la izquierda, con el subtítulo «Facturación y papeleo · pequeños negocios».
-- Enlaces: Servicios, View my work, Herramientas, Let's connect, en 15 px, color `rgba(234, 243, 251, 0.75)`; al pasar el ratón, blanco. Separación 26 px.
+- Enlaces: Servicios, Proyectos, Herramientas, Contacto, en 15 px, color `rgba(234, 243, 251, 0.75)`; al pasar el ratón, blanco. Separación 26 px.
 - A la derecha, botón «Reservar una llamada».
 - Por debajo de 960 px se ocultan los enlaces y queda solo el botón.
 
@@ -255,6 +255,6 @@ Estas capturas son de antes de cambiar el fondo al degradado con puntitos.
 
 ![Azul, parte 4: proyectos y herramientas](capturas/lawrence_prev_4.png)
 
-![Azul, parte 5: herramientas y Let's connect](capturas/lawrence_prev_5.png)
+![Azul, parte 5: herramientas y contacto](capturas/lawrence_prev_5.png)
 
 ![Azul, cabecera en móvil](capturas/lawrence_prev_movil.png)

@@ -66,14 +66,14 @@ Las entregas son en una semana, con plantillas y demos reutilizables.
 
 **Secciones, en orden:**
 
-1. Navegación fija: Servicios, View my work, Herramientas, Let's connect y el botón «Reservar una llamada».
-2. Cabecera: nombre, titular, botones «View my work» y «Let's connect», y el hueco para la foto.
+1. Navegación fija: Servicios, Proyectos, Herramientas, Contacto y el botón «Reservar una llamada».
+2. Cabecera: nombre, titular, botones «Ver mis proyectos» y «Hablemos», y el hueco para la foto.
 3. Vídeo de presentación (hueco).
 4. Servicios («En qué ayudo»): cuatro tarjetas con etiquetas, y debajo las tres fases con sus precios.
-5. View my work («Mis proyectos»): los tres casos y los huecos de Power BI y Looker.
+5. Proyectos («Mis proyectos»): los tres casos y los huecos de Power BI y Looker.
    - La tarjeta de Tienda Mundo Azucarado enlaza a `caso-facturas.html`: el caso real con el flujo interactivo de las facturas (Drive → Gemini → Sheets → Excel → aprobación → Odoo), con escenario «Todo correcto» y «Hay un error».
 6. Herramientas: agrupadas por tipo, sacadas de mi perfil profesional.
-7. Let's connect: botón para reservar una llamada, horario de tarde y huecos para email y LinkedIn.
+7. Contacto: botón para reservar una llamada, horario de tarde y huecos para email y LinkedIn.
 8. Pie de página.
 
 **Diseño:** una sola versión, azul pastel, con fondo degradado difuminado y puntitos. Las páginas son `index.html` y `caso-facturas.html`. La guía de estilo está en [DISENO.md](DISENO.md). La versión verde (Calm Kit) se descartó y se borró. Tipografía: Satoshi. Cabecera: monograma «TS», «Tatiana Sánchez Gómez» y el rol «Analista financiera · Automatización».
