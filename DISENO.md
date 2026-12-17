@@ -45,7 +45,7 @@ Degradado difuminado fijo detrás de la página, con puntitos encima. Blanco arr
 
 ### Tipografía
 
-- **Familia:** la del sistema: `-apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Inter, Helvetica, Arial, sans-serif`. No se carga ninguna fuente externa.
+- **Familia:** Satoshi para todo el texto y los titulares (pesos 300, 400, 500, 700 y 900). El nombre de la cabecera usa Cabinet Grotesk 800 y el monograma «TS» usa Fraunces 500. Las tres están en la carpeta `fonts/` y se cargan desde la propia web, sin servicios externos. Satoshi y Cabinet Grotesk son de Fontshare (licencia gratuita para uso comercial) y Fraunces es de Google Fonts (licencia OFL). Si falla la carga, se usa la fuente del sistema: `-apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Inter, Helvetica, Arial, sans-serif`.
 - **Interlineado del texto:** 1,6. Titulares: 1,12.
 - **Pesos:** 700 en titulares, marca, precios y cifras; 600 en botones, chips y etiquetas; 500 en textos de apoyo.
 
@@ -68,6 +68,10 @@ Degradado difuminado fijo detrás de la página, con puntitos encima. Blanco arr
 | Chip | 11,5 px, mayúsculas | 600 | 0,06em |
 | Etiqueta de tipo de proyecto | 12 px, mayúsculas | 700 | 0,12em |
 | Marca «Tatiana.» | 26 px (22 px en móvil) | 700 | -0,04em |
+
+### Marca de la cabecera
+
+Monograma «TS» en un círculo de 48 px con borde `#8fc3ea` (Fraunces 500, 19 px), y a su lado «Tatiana Sánchez Gómez» en Cabinet Grotesk 800, 19 px, blanco. Debajo, «Analista financiera · Automatización» en Satoshi 500, 12 px, `#b9cfe3`. En pantallas de hasta 960 px se oculta la línea de rol; en móvil (hasta 620 px) el nombre se acorta a «Tatiana Sánchez» y el círculo baja a 38 px. El nombre completo, con Gabriela, está en el título de la pestaña, la etiqueta del titular y el pie.
 
 ### Retícula y espaciados
 

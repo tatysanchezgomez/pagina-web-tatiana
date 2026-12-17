@@ -76,7 +76,7 @@ Las entregas son en una semana, con plantillas y demos reutilizables.
 7. Let's connect: botón para reservar una llamada, horario de tarde y huecos para email y LinkedIn.
 8. Pie de página.
 
-**Diseño:** una sola versión, azul pastel, con fondo degradado difuminado y puntitos. Las páginas son `index.html` y `caso-facturas.html`. La guía de estilo está en [DISENO.md](DISENO.md). La versión verde (Calm Kit) se descartó y se borró.
+**Diseño:** una sola versión, azul pastel, con fondo degradado difuminado y puntitos. Las páginas son `index.html` y `caso-facturas.html`. La guía de estilo está en [DISENO.md](DISENO.md). La versión verde (Calm Kit) se descartó y se borró. Tipografía: Satoshi. Cabecera: monograma «TS», «Tatiana Sánchez Gómez» y el rol «Analista financiera · Automatización».
 
 ## Pendiente
 

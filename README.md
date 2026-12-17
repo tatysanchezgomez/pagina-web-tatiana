@@ -15,4 +15,6 @@ Documentos:
 - [DISENO.md](DISENO.md): guía de estilo (colores, tipografía, componentes, imagen, tono y accesibilidad).
 - [RULES.md](RULES.md): reglas de estilo y de tono.
 
+Las fuentes están en `fonts/` y se cargan desde la propia web.
+
 Es un prototipo. Quedan huecos pendientes: foto, vídeo de presentación, email, LinkedIn y enlace para reservar llamada.
