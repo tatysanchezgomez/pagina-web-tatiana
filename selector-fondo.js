@@ -3,7 +3,7 @@
   var tag = document.currentScript, paleta = (tag && tag.getAttribute("data-paleta")) || "azul";
   var NOMBRES = {
     azul: ["Original", "Azul niebla", "Azul doble", "Azul y melocotón", "Cielo", "Azul abajo"],
-    calm: ["Original", "Salvia niebla", "Salvia doble", "Salvia y melocotón", "Bruma verde"]
+    calm: ["Original", "Salvia niebla", "Salvia doble", "Salvia y melocotón", "Bruma verde", "Verde abajo"]
   }[paleta];
   var clave = "fondo-" + paleta, actual = "0";
   try { actual = localStorage.getItem(clave) || "0"; } catch (e) {}
