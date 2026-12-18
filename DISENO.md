@@ -258,3 +258,11 @@ Estas capturas son de antes de cambiar el fondo al degradado con puntitos.
 ![Azul, parte 5: herramientas y contacto](capturas/lawrence_prev_5.png)
 
 ![Azul, cabecera en móvil](capturas/lawrence_prev_movil.png)
+
+## Casos y «Cómo trabajo»
+
+- **Filtros** (`.filtros button`): píldoras blancas con borde `--linea`; la activa va en `--boton` con texto blanco.
+- **Tarjetas de caso**: `.proyecto` con etiqueta «CASO 01» (`.caso-num`), tipo en píldora `.caso-tipo` (azul) o `.caso-tipo.pend` (gris con borde discontinuo), título, descripción y enlace «Ver caso».
+- **Huecos en preparación**: `.hueco` con borde discontinuo (Power BI y Looker juntos en `.grupo`). `.vacio` para filtros sin casos.
+- **Páginas de caso**: cuatro bloques (El problema, Lo que construí, El resultado, Herramientas). El hueco de captura va con borde discontinuo y la palabra «Pendiente».
+- **Cómo trabajo** (`.flujo`): 8 tarjetas blancas numeradas, unidas por una línea con flecha en `#9dbdd8`; 4 por fila en escritorio y una columna con línea vertical en móvil.

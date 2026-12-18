@@ -201,6 +201,46 @@
   .prep { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-top: 24px; }
   .prep .proyecto .visual { aspect-ratio: 5 / 1; }
 
+
+  /* Casos (estilo Carmie): filtros y tarjetas numeradas */
+  .filtros { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 0 0 32px; }
+  .filtros button { font: inherit; font-size: 14.5px; font-weight: 600; color: var(--chip-texto); background: rgba(255,255,255,0.75); border: 1px solid var(--linea); border-radius: 999px; padding: 9px 18px; cursor: pointer; transition: background .2s ease, color .2s ease, border-color .2s ease; }
+  .filtros button:hover { border-color: var(--acento); }
+  .filtros button[aria-pressed="true"] { background: var(--boton); border-color: var(--boton); color: #fff; }
+  .filtros button:focus-visible { outline: 3px solid var(--boton); outline-offset: 3px; }
+  .caso-num { font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--navy); margin-bottom: 4px; }
+  .proyecto .caso-tipo { display: inline-block; align-self: flex-start; font-size: 12.5px; font-weight: 600; color: var(--chip-texto); background: var(--chip); border-radius: 999px; padding: 4px 12px; margin-bottom: 12px; }
+  .proyecto .caso-tipo.pend { background: #eef3f7; color: #6b7f92; border: 1px dashed #b9c9d8; }
+  .proyecto .mas { margin-top: auto; padding-top: 18px; }
+  .proyecto .cifra { margin-top: 0; }
+  [data-tipo][hidden], .vacio[hidden] { display: none !important; }
+  .vacio { text-align: center; padding: 36px 28px; border: 1.5px dashed #b9cfe3; border-radius: var(--radio); background: rgba(255,255,255,0.55); color: var(--suave); }
+  .vacio b { display: block; color: var(--navy); font-size: 19px; margin-bottom: 4px; }
+  .proyectos-grid .grupo { grid-column: 1 / -1; flex-direction: row; align-items: center; }
+  .proyectos-grid .grupo .visual { aspect-ratio: auto; width: 220px; height: 100%; min-height: 120px; margin: 14px; flex: none; }
+  .proyectos-grid .grupo .cuerpo { padding: 22px 28px; }
+
+  /* Cómo trabajo: flujo de pasos conectados (estilo Guillaume) */
+  .flujo { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 36px 28px; counter-reset: paso; }
+  .flujo li { position: relative; background: #fff; border: 1px solid var(--linea); border-radius: 20px; padding: 22px 22px 24px; box-shadow: var(--sombra); }
+  .flujo .nn { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--chip-texto); margin-bottom: 10px; }
+  .flujo .nn i { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--chip); color: var(--navy); font-style: normal; letter-spacing: 0; font-size: 13px; }
+  .flujo h3 { font-size: 19px; margin-bottom: 6px; }
+  .flujo p { font-size: 14.5px; color: var(--suave); }
+  .flujo li::after { content: ""; position: absolute; top: 50%; right: -29px; width: 28px; height: 0; border-top: 2px solid #9dbdd8; }
+  .flujo li::before { content: ""; position: absolute; top: 50%; right: -30px; width: 8px; height: 8px; margin-top: -4px; border-top: 2px solid #9dbdd8; border-right: 2px solid #9dbdd8; transform: rotate(45deg); }
+  .flujo li:nth-child(4n)::after, .flujo li:nth-child(4n)::before { display: none; }
+  .flujo .baja { display: none; }
+  .flujo li:last-child::after, .flujo li:last-child::before { display: none; }
+  .flujo li.fin { border-color: var(--acento); }
+  @media (max-width: 960px) {
+    .flujo { grid-template-columns: 1fr; gap: 30px; padding-left: 22px; }
+    .flujo li::before, .flujo li::after, .flujo li:nth-child(4n)::after, .flujo li:nth-child(4n)::before { display: none; }
+    .flujo li:not(:last-child) .baja { display: block; position: absolute; left: 36px; bottom: -31px; width: 0; height: 30px; border-left: 2px solid #9dbdd8; }
+    .proyectos-grid .grupo { flex-direction: column; align-items: stretch; }
+    .proyectos-grid .grupo .visual { width: auto; height: auto; min-height: 0; aspect-ratio: 5 / 1; }
+  }
+
   /* Herramientas */
   .herramientas { background: linear-gradient(180deg, #dff0fa 0%, #d3e9f7 100%); }
   .tools-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
@@ -391,7 +431,7 @@
 
       <div class="precios revelar" id="fases">
         <div>
-          <h3>Cómo trabajo y cuánto cuesta</h3>
+          <h3>Cuánto cuesta</h3>
           <p class="intro-precio">Tres fases. Los precios son de las fases de trabajo, no un precio distinto por cada servicio.</p>
         </div>
         <div class="fases">
@@ -425,55 +465,80 @@
         <h2>Mis proyectos</h2>
         <p class="lead">Lo que puedo enseñar, sin añadir resultados que no estén medidos.</p>
       </div>
-      <div class="proyectos-grid">
-        <article class="tarjeta proyecto revelar">
-          <div class="visual"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg></div>
-          <div class="cuerpo">
-            <p class="tipo">Automatización</p>
-            <h3>Negocio de las chuches automatizado</h3>
-            <p>Agente de pedidos por WhatsApp para un local de chuches y bebidas. El pedido se prepara a partir del mensaje y se confirma antes de enviarlo al proveedor.</p>
-            <p class="nota">No hay un resultado en horas o en euros medido para este proyecto.</p>
-            <div class="chips"><span class="chip">WhatsApp</span><span class="chip">Pedidos</span></div>
-          </div>
-        </article>
-        <article class="tarjeta proyecto pendiente-detalle revelar d1">
-          <div class="visual"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 14h6"/></svg></div>
-          <div class="cuerpo">
-            <p class="tipo">Aplicación</p>
-            <h3>La aplicación creada</h3>
-            <p>Este proyecto está en la lista. Todavía no tengo el detalle de qué hace.</p>
-            <p class="nota">Detalle pendiente. No describo funciones ni resultados que no estén confirmados.</p>
-          </div>
-        </article>
-        <article class="tarjeta proyecto revelar d2">
+      <div class="filtros revelar" role="group" aria-label="Filtrar por tipo de caso">
+        <button type="button" data-filtro="todos" aria-pressed="true">Todos</button>
+        <button type="button" data-filtro="auto" aria-pressed="false">Automatización / IA y flujos</button>
+        <button type="button" data-filtro="datos" aria-pressed="false">Visualización de datos</button>
+        <button type="button" data-filtro="reporting" aria-pressed="false">Reporting</button>
+        <button type="button" data-filtro="excel" aria-pressed="false">Excel</button>
+      </div>
+      <div class="proyectos-grid" id="lista-casos">
+        <article class="tarjeta proyecto revelar" data-tipo="auto">
           <div class="visual"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h6M9 16h4"/></svg></div>
           <div class="cuerpo">
-            <p class="tipo">Tienda Mundo Azucarado · Madrid</p>
-            <h3>Registro de facturas de proveedores</h3>
+            <p class="caso-num">Caso 01</p>
+            <span class="caso-tipo">Automatización / IA y flujos</span>
+            <h3>Registro de facturas de proveedores de una tienda en Madrid</h3>
             <p class="cifra">De 5 horas a 1</p>
-            <p>En Tienda Mundo Azucarado, en Madrid, el registro de facturas de proveedores pasó de 5 horas a 1.</p>
-            <a class="mas" href="caso-facturas.html">Ver el caso completo <span class="fl" aria-hidden="true">→</span></a>
+            <p>El registro de facturas de proveedores pasó de 5 horas a 1.</p>
+            <a class="mas" href="caso-facturas.html">Ver caso <span class="fl" aria-hidden="true">→</span></a>
           </div>
         </article>
-      </div>
-      <div class="prep">
-        <article class="tarjeta proyecto hueco revelar">
+        <article class="tarjeta proyecto revelar d1" data-tipo="auto">
+          <div class="visual"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg></div>
+          <div class="cuerpo">
+            <p class="caso-num">Caso 02</p>
+            <span class="caso-tipo">Automatización / IA y flujos</span>
+            <h3>Negocio de las chuches automatizado</h3>
+            <p>Agente de pedidos por WhatsApp para un local de chuches y bebidas. El pedido se prepara a partir del mensaje y se confirma antes de enviarlo al proveedor.</p>
+            <p class="nota">No hay un resultado medido para este proyecto.</p>
+            <a class="mas" href="caso-chuches.html">Ver caso <span class="fl" aria-hidden="true">→</span></a>
+          </div>
+        </article>
+        <article class="tarjeta proyecto pendiente-detalle revelar d2" data-tipo="app">
+          <div class="visual"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 14h6"/></svg></div>
+          <div class="cuerpo">
+            <p class="caso-num">Caso 03</p>
+            <span class="caso-tipo pend">Tipo pendiente</span>
+            <h3>La aplicación creada</h3>
+            <p>Todavía no tengo el detalle de qué hace. No describo funciones que no estén confirmadas.</p>
+            <a class="mas" href="caso-aplicacion.html">Ver caso <span class="fl" aria-hidden="true">→</span></a>
+          </div>
+        </article>
+        <article class="tarjeta proyecto hueco grupo revelar" data-tipo="datos todos">
           <div class="visual"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
           <div class="cuerpo">
-            <p class="tipo">En preparación</p>
-            <h3>Power BI</h3>
-            <p>Hueco reservado. Todavía no hay un proyecto de Power BI que enseñar.</p>
-          </div>
-        </article>
-        <article class="tarjeta proyecto hueco revelar d1">
-          <div class="visual"><svg viewBox="0 0 24 24"><path d="M4 19h16"/><path d="M7 15l4-5 3 3 5-7"/></svg></div>
-          <div class="cuerpo">
-            <p class="tipo">En preparación</p>
-            <h3>Looker</h3>
-            <p>Hueco reservado. Todavía no hay un proyecto de Looker que enseñar.</p>
+            <p class="caso-num">Visualización de datos</p>
+            <span class="caso-tipo pend">En preparación</span>
+            <h3>Power BI y Looker</h3>
+            <p>Hueco reservado. Todavía no hay un proyecto de Power BI ni de Looker que enseñar.</p>
           </div>
         </article>
       </div>
+      <div class="vacio" id="vacio-casos" hidden>
+        <b>En preparación</b>
+        <span>Todavía no tengo un caso de este tipo que enseñar.</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="como-trabajo">
+    <div class="wrap">
+      <div class="cab revelar">
+        <span class="pastilla">Método</span>
+        <h2>Cómo trabajo</h2>
+        <p class="lead">De la primera conversación a la entrega, en ocho pasos.</p>
+      </div>
+      <ol class="flujo">
+        <li class="revelar"><span class="nn"><i>01</i>Paso</span><h3>Primer contacto</h3><p>Hablamos de cómo lleváis hoy las facturas, los presupuestos y la administración.</p><span class="baja"></span></li>
+        <li class="revelar d1"><span class="nn"><i>02</i>Paso</span><h3>Mapeo el negocio</h3><p>Veo quién hace cada tarea, con qué herramientas y cuánto tiempo lleva.</p><span class="baja"></span></li>
+        <li class="revelar d2"><span class="nn"><i>03</i>Paso</span><h3>Aíslo las fugas</h3><p>Busco dónde se pierden horas, dónde hay errores y qué se retrasa.</p><span class="baja"></span></li>
+        <li class="revelar d3"><span class="nn"><i>04</i>Paso</span><h3>Pongo precio a cada fuga</h3><p>Calculo cuánto cuesta al mes, con las horas y los datos del propio negocio.</p><span class="baja"></span></li>
+        <li class="revelar"><span class="nn"><i>05</i>Paso</span><h3>Diseño la solución</h3><p>Empiezo por la fuga que más cuesta.</p><span class="baja"></span></li>
+        <li class="revelar d1"><span class="nn"><i>06</i>Paso</span><h3>Propuesta</h3><p>Un piloto acotado, de una semana, por 2.000 €.</p><span class="baja"></span></li>
+        <li class="revelar d2"><span class="nn"><i>07</i>Paso</span><h3>Entrega</h3><p>El piloto se entrega en una semana.</p><span class="baja"></span></li>
+        <li class="revelar d3 fin"><span class="nn"><i>08</i>Paso</span><h3>Seguimiento</h3><p>Si el piloto funciona, sigue el proyecto completo y después una cuota mensual de 300 a 800 € al mes.</p></li>
+      </ol>
     </div>
   </section>
 
@@ -626,6 +691,25 @@
         if (aviso) aviso.hidden = false;
       });
     });
+  </script>
+  <script>
+    (function () {
+      var botones = document.querySelectorAll(".filtros button");
+      var tarjetas = document.querySelectorAll("#lista-casos [data-tipo]");
+      var vacio = document.getElementById("vacio-casos");
+      var lista = document.getElementById("lista-casos");
+      botones.forEach(function (b) {
+        b.addEventListener("click", function () {
+          var f = b.getAttribute("data-filtro"), hay = 0;
+          botones.forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+          tarjetas.forEach(function (t) {
+            var ok = f === "todos" ? true : t.getAttribute("data-tipo").split(" ").indexOf(f) > -1;
+            t.hidden = !ok; if (ok) { hay++; t.classList.add("visible"); }
+          });
+          lista.hidden = hay === 0; vacio.hidden = hay !== 0;
+        });
+      });
+    })();
   </script>
 </body>
 </html>

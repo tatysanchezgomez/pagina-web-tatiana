@@ -5,7 +5,9 @@ Prototipo de la landing de Tatiana Sánchez Gómez: automatización de facturaci
 Páginas:
 
 - `index.html`: la landing (azul pastel, fondo degradado con puntitos).
-- `caso-facturas.html`: el caso real de Tienda Mundo Azucarado, con el flujo interactivo de las facturas.
+- `caso-facturas.html`: caso 01, con el flujo interactivo de las facturas.
+- `caso-chuches.html`: caso 02, el agente de pedidos por WhatsApp (detalle pendiente).
+- `caso-aplicacion.html`: caso 03, «La aplicación creada» (todo pendiente).
 
 Las capturas de la primera versión están en `capturas/`.
 

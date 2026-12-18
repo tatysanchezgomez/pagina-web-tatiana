@@ -70,13 +70,16 @@ Las entregas son en una semana, con plantillas y demos reutilizables.
 2. Cabecera: nombre, titular, botones «Ver mis proyectos» y «Hablemos», y el hueco para la foto.
 3. Vídeo de presentación (hueco).
 4. Servicios («En qué ayudo»): cuatro tarjetas con etiquetas, y debajo las tres fases con sus precios.
-5. Proyectos («Mis proyectos»): los tres casos y los huecos de Power BI y Looker.
-   - La tarjeta de Tienda Mundo Azucarado enlaza a `caso-facturas.html`: el caso real con el flujo interactivo de las facturas (Drive → Gemini → Sheets → Excel → aprobación → Odoo), con escenario «Todo correcto» y «Hay un error».
-6. Herramientas: agrupadas por tipo, sacadas de mi perfil profesional.
-7. Contacto: botón para reservar una llamada, horario de tarde y huecos para email y LinkedIn.
-8. Pie de página.
+5. Proyectos («Mis proyectos», estilo Carmie Evangelista): filtros Todos, Automatización / IA y flujos, Visualización de datos, Reporting, Excel; y tarjetas numeradas Caso 01, 02 y 03 con tipo, título, descripción y «Ver caso».
+   - Cada caso tiene su página con cuatro bloques: El problema, Lo que construí, El resultado, Herramientas. Caso 01 → `caso-facturas.html` (con el flujo interactivo: Drive → Gemini → Sheets → Excel → aprobación → Odoo). Caso 02 → `caso-chuches.html`. Caso 03 → `caso-aplicacion.html`. En 02 y 03 el hueco de captura o diagrama está marcado como pendiente: no se inventan imágenes.
+   - Power BI y Looker van juntos, en una sola tarjeta «en preparación», dentro de «Visualización de datos». Reporting y Excel no tienen casos: el filtro muestra «en preparación».
+   - El tipo de «La aplicación creada» no está confirmado: solo aparece en «Todos».
+6. Cómo trabajo (estilo Guillaume Goisset): flujo de 8 pasos conectados (Primer contacto, Mapeo el negocio, Aíslo las fugas, Pongo precio a cada fuga, Diseño la solución, Propuesta, Entrega, Seguimiento). Nunca aparece 1.500 € en la web. El bloque de precios de Servicios se llama ahora «Cuánto cuesta».
+7. Herramientas: agrupadas por tipo, sacadas de mi perfil profesional.
+8. Contacto: botón para reservar una llamada, horario de tarde y huecos para email y LinkedIn.
+9. Pie de página.
 
-**Diseño:** una sola versión, azul pastel, con fondo degradado difuminado y puntitos. Las páginas son `index.html` y `caso-facturas.html`. La guía de estilo está en [DISENO.md](DISENO.md). La versión verde (Calm Kit) se descartó y se borró. Tipografía: Satoshi. Cabecera: monograma «TS», «Tatiana Sánchez Gómez» y el rol «Analista financiera · Automatización».
+**Diseño:** una sola versión, azul pastel, con fondo degradado difuminado y puntitos. Las páginas son `index.html`, `caso-facturas.html`, `caso-chuches.html` y `caso-aplicacion.html`. La guía de estilo está en [DISENO.md](DISENO.md). La versión verde (Calm Kit) se descartó y se borró. Tipografía: Satoshi. Cabecera: monograma «TS», «Tatiana Sánchez Gómez» y el rol «Analista financiera · Automatización».
 
 ## Pendiente
 
