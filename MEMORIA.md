@@ -93,3 +93,5 @@ Las entregas son en una semana, con plantillas y demos reutilizables.
 - Proyectos de Power BI y Looker.
 - Confirmar que el paso «Comparación con el maestro de precios» cuelga de Google Sheets en el flujo real.
 - Confirmar con el cliente que puede aparecer su nombre (Tienda Mundo Azucarado) en la web.
+
+- Caso 01: los logos de Drive, Gemini y Sheets van como insignia en la esquina del nodo (elegido por Tatiana). Falta decidir cómo mostrar las herramientas en la página del caso (ahora está en «Quitar», con un selector temporal de opciones).
