@@ -66,7 +66,7 @@ Las entregas son en una semana, con plantillas y demos reutilizables.
 
 **Secciones, en orden:**
 
-1. Navegación fija: Servicios, Proyectos, Herramientas, Contacto y el botón «Reservar una llamada».
+1. Navegación fija: Servicios, Proyectos, Contacto y el botón «Reservar una llamada».
 2. Cabecera: nombre, titular, botones «Ver mis proyectos» y «Hablemos», y el hueco para la foto. Se quitaron los chips de Facturación, Presupuestos, Papeleo y Entregas en una semana.
 3. Vídeo de presentación (hueco).
 4. Servicios («En qué ayudo»): cuatro tarjetas con etiquetas, y debajo las tres fases con sus precios.
@@ -74,14 +74,15 @@ Las entregas son en una semana, con plantillas y demos reutilizables.
    - Cada caso tiene su página con cuatro bloques: El problema, Lo que construí, El resultado, Herramientas. Caso 01 → `caso-facturas.html` (con el flujo interactivo: Drive → Gemini → Sheets → Excel → aprobación → Odoo). Caso 02 → `caso-chuches.html`. Caso 03 → `caso-aplicacion.html`. En 02 y 03 el hueco de captura o diagrama está marcado como pendiente: no se inventan imágenes.
    - Power BI y Looker van juntos, en una sola tarjeta «en preparación», dentro de «Visualización de datos». Reporting y Excel no tienen casos: el filtro muestra «en preparación».
    - El tipo de «La aplicación creada» no está confirmado: solo aparece en «Todos».
-6. Cómo trabajo (estilo Guillaume Goisset): flujo de 8 módulos conectados como en n8n, sobre un lienzo con puntitos, justo debajo de la introducción. Es interactivo: se activa paso a paso, con botones Anterior, Pausar y Siguiente. La banda ocupa todo el ancho de la pantalla (solo esta sección). Hay cinco modelos de prueba (Ola, Dos filas, Riel, Escenario, Zigzag) con un selector temporal; falta elegir uno. Pasos (Primer contacto, Mapeo el negocio, Aíslo las fugas, Pongo precio a cada fuga, Diseño la solución, Propuesta, Entrega, Seguimiento). Nunca aparece 1.500 € en la web. El bloque de precios de Servicios se llama ahora «Cuánto cuesta».
-7. Herramientas: agrupadas por tipo, sacadas de mi perfil profesional.
-8. Contacto: botón para reservar una llamada, horario de tarde y huecos para email y LinkedIn.
-9. Pie de página.
+6. Cómo trabajo (estilo Guillaume Goisset): flujo de 8 módulos conectados como en n8n, sobre un lienzo con puntitos, justo debajo de la introducción. Es interactivo: se activa paso a paso, con botones Anterior, Pausar y Siguiente. La banda ocupa todo el ancho de la pantalla (solo esta sección). Modelo elegido: «Escenario» (pasos pequeños arriba y el paso activo en grande debajo). Pasos (Primer contacto, Mapeo el negocio, Aíslo las fugas, Pongo precio a cada fuga, Diseño la solución, Propuesta, Entrega, Seguimiento). Nunca aparece 1.500 € en la web. El bloque de precios de Servicios se llama ahora «Cuánto cuesta».
+7. Contacto: botón para reservar una llamada, horario de tarde y huecos para email y LinkedIn.
+8. Pie de página.
 
 **Diseño:** una sola versión, azul pastel, con fondo degradado difuminado y puntitos. Las páginas son `index.html`, `caso-facturas.html`, `caso-chuches.html` y `caso-aplicacion.html`. La guía de estilo está en [DISENO.md](DISENO.md). La versión verde (Calm Kit) se descartó y se borró. Tipografía: Satoshi. Cabecera: monograma «TS», «Tatiana Sánchez Gómez» y el rol «Analista financiera · Automatización».
 
 ## Pendiente
+
+- La sección «Herramientas» de la landing se quitó por decisión de Tatiana: no se va a añadir. Las herramientas siguen apareciendo dentro de cada caso.
 
 - Foto de Tatiana.
 - Vídeo de presentación.

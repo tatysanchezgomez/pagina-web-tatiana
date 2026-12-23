@@ -265,6 +265,8 @@ Estas capturas son de antes de cambiar el fondo al degradado con puntitos.
 - **Tarjetas de caso**: `.proyecto` con etiqueta «CASO 01» (`.caso-num`), tipo en píldora `.caso-tipo` (azul) o `.caso-tipo.pend` (gris con borde discontinuo), título, descripción y enlace «Ver caso».
 - **Huecos en preparación**: `.hueco` con borde discontinuo (Power BI y Looker juntos en `.grupo`). `.vacio` para filtros sin casos.
 - **Páginas de caso**: cuatro bloques (El problema, Lo que construí, El resultado, Herramientas). El hueco de captura va con borde discontinuo y la palabra «Pendiente».
-- **Cómo trabajo** (`.lienzo-metodo` + `.flujo[data-modelo]`): banda a todo el ancho de la pantalla con lienzo estilo n8n y puntitos (solo aquí). Módulos con puertos y cables curvos dibujados con JS; se activan uno a uno con autoplay, botones y clic. Cinco modelos de prueba (1 Ola, 2 Dos filas, 3 Riel, 4 Escenario, 5 Zigzag); en móvil siempre tarjetas en columna.
+- **Cómo trabajo** (`.lienzo-metodo` + `.flujo[data-modelo]`): banda a todo el ancho de la pantalla con lienzo estilo n8n y puntitos (solo aquí). Módulos con puertos y cables curvos dibujados con JS; se activan uno a uno con autoplay, botones y clic. Modelo «Escenario»: pasos pequeños arriba y el paso activo en grande debajo; en móvil siempre tarjetas en columna.
 
 **Fondo:** el degradado difuminado se mantiene en toda la página, pero los puntitos ya no cubren el fondo: solo aparecen en el lienzo de «Cómo trabajo» (y en las páginas de caso, que siguen igual).
+
+> **Nota:** la sección «Herramientas» de la landing se eliminó (decisión de Tatiana). Las partes de este documento que hablan de tarjetas, logos o fondo de «Herramientas» ya no se aplican. Los enlaces de navegación son ahora Servicios, Proyectos y Contacto.
