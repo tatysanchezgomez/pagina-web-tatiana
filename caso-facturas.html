@@ -485,28 +485,6 @@
             <li class="t-manual"><i></i>Paso manual</li>
           </ul>
         </div>
-        <div class="tarjeta caso-panel revelar d1">
-          <div>
-            <p class="paso-n" id="paso-n">Paso 1 de 8</p>
-            <h3 class="paso-h" id="paso-h"></h3>
-            <p class="paso-p" id="paso-p" aria-live="off"></p>
-            <span class="paso-tag" id="paso-tag"></span>
-            <div class="progreso" aria-hidden="true"><i id="progreso"></i></div>
-            <div class="controles">
-              <button type="button" class="ctl" id="ctl-ant" aria-label="Paso anterior">← Anterior</button>
-              <button type="button" class="ctl principal" id="ctl-play">Pausar</button>
-              <button type="button" class="ctl" id="ctl-sig" aria-label="Paso siguiente">Siguiente →</button>
-            </div>
-          </div>
-          <div>
-            <div class="resultado">
-              <div><small>Antes</small><b>5 h</b></div>
-              <span class="flecha-r" aria-hidden="true">→</span>
-              <div><small>Ahora</small><b>1 h</b></div>
-            </div>
-            <p class="resultado-nota">De gestión manual para completar el proceso.</p>
-            <div class="chips pila"><span class="chip">Make</span><span class="chip">Gemini</span><span class="chip">Apps Script</span><span class="chip">Google Workspace</span><span class="chip">Odoo</span></div>
-          </div>
         </div>
       </div>
 
@@ -756,15 +734,6 @@
         p.classList.toggle("activa", act);
         p.setAttribute("marker-end", on ? "url(#flon)" : "url(#fl)");
       }
-      var d = NODOS[actual.n];
-      document.getElementById("paso-n").textContent = "Paso " + (idx + 1) + " de " + seq.length;
-      document.getElementById("paso-h").textContent = actual.h || d.h;
-      document.getElementById("paso-p").textContent = actual.p || d.p;
-      var tag = document.getElementById("paso-tag");
-      tag.textContent = d.tag;
-      tag.className = "paso-tag t-" + d.t;
-      document.getElementById("progreso").style.width = ((idx + 1) / seq.length * 100) + "%";
-      document.getElementById("paso-p").setAttribute("aria-live", jugando ? "off" : "polite");
     }
 
     function mover(i, animar) {
@@ -806,7 +775,7 @@
       mover(i, false);
     }
     function parar() { jugando = false; clearTimeout(temporizador); botonPlay(); }
-    function botonPlay() { document.getElementById("ctl-play").textContent = jugando ? "Pausar" : (idx === seq.length - 1 ? "Repetir" : "Reproducir"); }
+    function botonPlay() {}
     function cambiarEscenario(nuevo, reproducir) {
       esc = nuevo; seq = ESCENARIOS[nuevo];
       document.querySelectorAll(".caso .escenarios button").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-esc") === nuevo ? "true" : "false"); });
@@ -816,13 +785,6 @@
     document.querySelectorAll(".caso .escenarios button").forEach(function (b) {
       b.addEventListener("click", function () { cambiarEscenario(b.getAttribute("data-esc"), true); });
     });
-    document.getElementById("ctl-play").addEventListener("click", function () {
-      if (jugando) { parar(); return; }
-      jugando = true; botonPlay();
-      if (idx === seq.length - 1) mover(0, false); else mover(idx + 1, true);
-    });
-    document.getElementById("ctl-sig").addEventListener("click", function () { parar(); mover(idx === seq.length - 1 ? 0 : idx + 1, true); });
-    document.getElementById("ctl-ant").addEventListener("click", function () { parar(); mover(idx === 0 ? seq.length - 1 : idx - 1, false); });
 
     pintar();
     mover(0, false);
