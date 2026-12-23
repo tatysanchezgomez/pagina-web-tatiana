@@ -18,7 +18,7 @@ No exagero mi experiencia. Donde falta un dato, lo dejo marcado como pendiente.
 
 ## Qué ofrezco
 
-Automatizo la facturación, los presupuestos y el papeleo administrativo de pequeños negocios para que dejen de perder horas.
+Procesos más claros en tu negocio, menos horas perdidas.
 
 Servicios:
 
