@@ -67,14 +67,14 @@ Las entregas son en una semana, con plantillas y demos reutilizables.
 **Secciones, en orden:**
 
 1. Navegación fija: Servicios, Proyectos, Herramientas, Contacto y el botón «Reservar una llamada».
-2. Cabecera: nombre, titular, botones «Ver mis proyectos» y «Hablemos», y el hueco para la foto.
+2. Cabecera: nombre, titular, botones «Ver mis proyectos» y «Hablemos», y el hueco para la foto. Se quitaron los chips de Facturación, Presupuestos, Papeleo y Entregas en una semana.
 3. Vídeo de presentación (hueco).
 4. Servicios («En qué ayudo»): cuatro tarjetas con etiquetas, y debajo las tres fases con sus precios.
 5. Proyectos («Mis proyectos», estilo Carmie Evangelista): filtros Todos, Automatización / IA y flujos, Visualización de datos, Reporting, Excel; y tarjetas numeradas Caso 01, 02 y 03 con tipo, título, descripción y «Ver caso».
    - Cada caso tiene su página con cuatro bloques: El problema, Lo que construí, El resultado, Herramientas. Caso 01 → `caso-facturas.html` (con el flujo interactivo: Drive → Gemini → Sheets → Excel → aprobación → Odoo). Caso 02 → `caso-chuches.html`. Caso 03 → `caso-aplicacion.html`. En 02 y 03 el hueco de captura o diagrama está marcado como pendiente: no se inventan imágenes.
    - Power BI y Looker van juntos, en una sola tarjeta «en preparación», dentro de «Visualización de datos». Reporting y Excel no tienen casos: el filtro muestra «en preparación».
    - El tipo de «La aplicación creada» no está confirmado: solo aparece en «Todos».
-6. Cómo trabajo (estilo Guillaume Goisset): flujo de 8 módulos conectados como en n8n, sobre un lienzo con puntitos (Primer contacto, Mapeo el negocio, Aíslo las fugas, Pongo precio a cada fuga, Diseño la solución, Propuesta, Entrega, Seguimiento). Nunca aparece 1.500 € en la web. El bloque de precios de Servicios se llama ahora «Cuánto cuesta».
+6. Cómo trabajo (estilo Guillaume Goisset): flujo de 8 módulos conectados como en n8n, sobre un lienzo con puntitos, justo debajo de la introducción. Es interactivo: se activa paso a paso, con botones Anterior, Pausar y Siguiente. Hay tres modelos de prueba (una fila, dos filas, tarjetas) con un selector temporal; falta elegir uno. Pasos (Primer contacto, Mapeo el negocio, Aíslo las fugas, Pongo precio a cada fuga, Diseño la solución, Propuesta, Entrega, Seguimiento). Nunca aparece 1.500 € en la web. El bloque de precios de Servicios se llama ahora «Cuánto cuesta».
 7. Herramientas: agrupadas por tipo, sacadas de mi perfil profesional.
 8. Contacto: botón para reservar una llamada, horario de tarde y huecos para email y LinkedIn.
 9. Pie de página.

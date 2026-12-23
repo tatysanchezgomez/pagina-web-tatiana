@@ -265,6 +265,6 @@ Estas capturas son de antes de cambiar el fondo al degradado con puntitos.
 - **Tarjetas de caso**: `.proyecto` con etiqueta «CASO 01» (`.caso-num`), tipo en píldora `.caso-tipo` (azul) o `.caso-tipo.pend` (gris con borde discontinuo), título, descripción y enlace «Ver caso».
 - **Huecos en preparación**: `.hueco` con borde discontinuo (Power BI y Looker juntos en `.grupo`). `.vacio` para filtros sin casos.
 - **Páginas de caso**: cuatro bloques (El problema, Lo que construí, El resultado, Herramientas). El hueco de captura va con borde discontinuo y la palabra «Pendiente».
-- **Cómo trabajo** (`.lienzo-metodo` + `.flujo`): lienzo estilo n8n con puntitos (solo aquí) y 8 módulos con puertos, unidos por cables curvos dibujados con JS. Al hacer scroll, cada módulo se enciende y su cable se anima. En escritorio van en zigzag; en móvil, en una columna.
+- **Cómo trabajo** (`.lienzo-metodo` + `.flujo[data-modelo]`): lienzo estilo n8n con puntitos (solo aquí). Módulos cuadrados con icono, puertos y cables curvos dibujados con JS; se activan uno a uno con autoplay, botones y clic. Tres modelos de prueba (1 una fila, 2 dos filas, 3 tarjetas); en móvil siempre tarjetas en columna.
 
 **Fondo:** el degradado difuminado se mantiene en toda la página, pero los puntitos ya no cubren el fondo: solo aparecen en el lienzo de «Cómo trabajo» (y en las páginas de caso, que siguen igual).
