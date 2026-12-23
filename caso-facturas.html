@@ -413,27 +413,12 @@
   .caso .tres .n { display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--f-ch); color: var(--f-tx); font-weight: 700; margin-bottom: 14px; }
   .caso .tres h3 { font-size: 20px; margin-bottom: 8px; }
   .caso .tres p { margin: 0; color: var(--f-su); font-size: 15.5px; }
-  .caso .sel-res { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
-  .caso .sel-res button { font: inherit; font-size: 13px; font-weight: var(--f-peso); color: var(--f-su); background: #fff; border: 1px solid var(--f-li); border-radius: 999px; padding: 6px 13px; cursor: pointer; }
-  .caso .sel-res button[aria-pressed="true"] { background: var(--f-bt); border-color: var(--f-bt); color: #fff; }
-  .caso .res .v1, .caso .res .v2, .caso .res .v3 { display: none; }
-  .caso .res[data-res="1"] .v1 { display: block; }
-  .caso .res[data-res="2"] .v2 { display: grid; }
-  .caso .res[data-res="3"] .v3 { display: grid; }
-  .caso .paneles { grid-template-columns: 1fr 1fr; gap: 24px; }
-  .caso .paneles > div { border-radius: 24px; padding: 28px 30px; }
-  .caso .paneles h3 { font-size: 13px; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 14px; }
-  .caso .paneles ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; font-size: 16px; }
-  .caso .panel-antes { background: rgba(255,255,255,.45); border: 1px dashed #b9cfe3; color: var(--f-su); }
-  .caso .panel-antes h3 { color: var(--f-su); }
-  .caso .panel-despues { background: #fff; border: 1px solid var(--f-li); box-shadow: 0 18px 40px -26px rgba(31,70,110,.35); color: var(--f-tx); }
-  .caso .panel-despues h3 { color: var(--f-bt); }
-  .caso .tres-res { grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .caso .tres-res { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
   .caso .tres-res .tarjeta { text-align: center; }
   .caso .tres-res .ant { margin: 0; color: var(--f-su); font-size: 15px; }
   .caso .tres-res .fl2 { display: block; margin: 10px 0; color: var(--f-bt); font-size: 20px; }
   .caso .tres-res .des { margin: 0; color: var(--f-tx); font-size: 17px; }
-  @media (max-width: 820px) { .caso .paneles, .caso .tres-res { grid-template-columns: 1fr; } }
+  @media (max-width: 820px) { .caso .tres-res { grid-template-columns: 1fr; } }
   .caso .comparacion { width: 100%; border-collapse: collapse; font-size: 16px; }
   .caso .comparacion th, .caso .comparacion td { text-align: left; padding: 18px 12px; vertical-align: top; }
   .caso .comparacion th { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--f-su); }
@@ -527,29 +512,9 @@
         </div>
       </div>
 
-      <div class="bloque res" data-res="1">
+      <div class="bloque res">
         <h2 class="revelar">El resultado</h2>
-        <!-- Selector temporal: se quitará cuando Tatiana elija -->
-        <div class="sel-res" role="group" aria-label="Cómo mostrar el resultado">
-          <button type="button" data-v="1" aria-pressed="true">1 · Tabla sin líneas</button>
-          <button type="button" data-v="2" aria-pressed="false">2 · Dos paneles</button>
-          <button type="button" data-v="3" aria-pressed="false">3 · Una tarjeta por mejora</button>
-        </div>
-        <div class="v1 tarjeta revelar">
-          <table class="comparacion">
-            <thead><tr><th>Antes</th><th>Después</th></tr></thead>
-            <tbody>
-              <tr><td><b>5 h</b> de gestión manual</td><td><b>1 h</b> para completar el proceso</td></tr>
-              <tr><td>Cambios de precio detectados manualmente</td><td><b>Comparación automática</b> con el maestro de precios</td></tr>
-              <tr><td>Información almacenada en facturas físicas</td><td><b>Histórico estructurado</b> de compras y precios</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="v2 paneles">
-          <div class="panel-antes"><h3>Antes</h3><ul><li><b>5 h</b> de gestión manual</li><li>Cambios de precio detectados manualmente</li><li>Información almacenada en facturas físicas</li></ul></div>
-          <div class="panel-despues"><h3>Después</h3><ul><li><b>1 h</b> para completar el proceso</li><li><b>Comparación automática</b> con el maestro de precios</li><li><b>Histórico estructurado</b> de compras y precios</li></ul></div>
-        </div>
-        <div class="v3 tres-res"><div class="tarjeta revelar"><p class="ant"><b>5 h</b> de gestión manual</p><span class="fl2" aria-hidden="true">↓</span><p class="des"><b>1 h</b> para completar el proceso</p></div><div class="tarjeta revelar"><p class="ant">Cambios de precio detectados manualmente</p><span class="fl2" aria-hidden="true">↓</span><p class="des"><b>Comparación automática</b> con el maestro de precios</p></div><div class="tarjeta revelar"><p class="ant">Información almacenada en facturas físicas</p><span class="fl2" aria-hidden="true">↓</span><p class="des"><b>Histórico estructurado</b> de compras y precios</p></div></div>
+        <div class="tres-res"><div class="tarjeta revelar"><p class="ant"><b>5 h</b> de gestión manual</p><span class="fl2" aria-hidden="true">↓</span><p class="des"><b>1 h</b> para completar el proceso</p></div><div class="tarjeta revelar"><p class="ant">Cambios de precio detectados manualmente</p><span class="fl2" aria-hidden="true">↓</span><p class="des"><b>Comparación automática</b> con el maestro de precios</p></div><div class="tarjeta revelar"><p class="ant">Información almacenada en facturas físicas</p><span class="fl2" aria-hidden="true">↓</span><p class="des"><b>Histórico estructurado</b> de compras y precios</p></div></div>
       </div>
 
       <div class="bloque herr">
@@ -913,12 +878,6 @@
         ritmo = RITMOS[m]; jugando = !reducido; mover(0, false);
       }
     }
-    document.querySelectorAll(".caso .sel-res button").forEach(function (b) {
-      b.addEventListener("click", function () {
-        document.querySelectorAll(".caso .sel-res button").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
-        b.closest(".res").setAttribute("data-res", b.getAttribute("data-v"));
-      });
-    });
     pintar();
     mover(0, false);
     botonPlay();
