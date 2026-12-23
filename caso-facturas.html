@@ -292,6 +292,9 @@
   .caso .lienzo-caja { padding: 0; overflow: hidden; background-color: var(--f-fondo-lienzo); background-image: radial-gradient(var(--f-puntos) 1.2px, transparent 1.4px); background-size: 22px 22px; }
   .caso .lienzo-caja:hover, .caso .caso-panel:hover { transform: none; }
   .caso .lienzo-barra { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 12px; padding: 16px 22px 4px; }
+  .caso .sel-ritmo { display: flex; flex-wrap: wrap; gap: 6px; margin-right: auto; }
+  .caso .sel-ritmo button { font: inherit; font-size: 12.5px; font-weight: var(--f-peso); color: var(--f-su); background: rgba(255,255,255,.85); border: 1px solid var(--f-li); border-radius: 999px; padding: 6px 12px; cursor: pointer; }
+  .caso .sel-ritmo button[aria-pressed="true"] { background: var(--f-bt); border-color: var(--f-bt); color: #fff; }
   .caso .lienzo-titulo { font-size: 14px; color: var(--f-su); }
   .caso .lienzo-titulo b { color: var(--f-tx); font-weight: var(--f-peso); }
   .caso .escenarios { display: inline-flex; padding: 4px; gap: 4px; border: 1px solid var(--f-li); border-radius: 999px; background: var(--f-bl); }
@@ -332,7 +335,8 @@
   .caso .nodo .tx { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
   .caso .nodo .nm { font-size: 13px; font-weight: var(--f-peso); line-height: 1.25; }
   .caso .nodo.t-decision { padding: 8px 8px; gap: 7px; }
-  .caso .nodo.t-decision .nm { white-space: nowrap; font-size: 12.5px; }
+  .caso .nodo.t-decision.amplio .nm { white-space: nowrap; }
+  .caso .nodo.t-decision .nm { font-size: 12.5px; }
   .caso .nodo .tg { font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--f-su); line-height: 1.2; }
   .caso .herr .h-2 { display: flex; flex-wrap: wrap; gap: 28px 56px; margin-top: 8px; }
   .caso .bloque.herr > h2 { margin-bottom: 34px; }
@@ -343,7 +347,7 @@
   .caso .nodo .lg { flex: none; display: grid; place-items: center; width: 22px; height: 22px; }
   .caso .nodo .lg svg { width: 100%; height: 100%; display: block; }
   .caso .nodo .lg.insignia { position: absolute; top: -13px; right: -11px; width: 30px; height: 30px; padding: 6px; border-radius: 50%; background: #fff; border: 1px solid var(--f-li); box-shadow: 0 4px 10px -4px rgba(21,48,79,.35); }
-  .caso .nodo .lg.insignia.ancho { width: 52px; height: 26px; border-radius: 999px; padding: 6px 10px; right: -14px; }
+  .caso .nodo .lg.insignia.ancho { width: 52px; height: 26px; border-radius: 999px; padding: 6px 10px; right: -4px; }
   .caso .nodo.vert { flex-direction: column; justify-content: center; text-align: center; gap: 7px; padding: 10px 8px; }
   .caso .nodo.vert .tx { align-items: center; }
   .caso .nodo.compacto .ic { display: none; }
@@ -479,6 +483,13 @@
       <div class="caso-grid">
         <div class="tarjeta lienzo-caja revelar">
           <div class="lienzo-barra">
+            <!-- Selector temporal de ritmo: se quitará cuando Tatiana elija -->
+            <div class="sel-ritmo" role="group" aria-label="Ritmo de la animación">
+              <button type="button" data-r="0" aria-pressed="false">Normal</button>
+              <button type="button" data-r="1" aria-pressed="true">Rápido</button>
+              <button type="button" data-r="2" aria-pressed="false">Muy rápido</button>
+              <button type="button" data-r="3" aria-pressed="false">Varias facturas a la vez</button>
+            </div>
             <div class="escenarios" role="group" aria-label="Escenario">
               <button type="button" data-esc="ok" aria-pressed="true">Todo correcto</button>
               <button type="button" data-esc="ko" aria-pressed="false">Hay un error</button>
@@ -617,6 +628,8 @@
     };
 
     var esc = "ok", seq = ESCENARIOS.ok, idx = 0;
+    var RITMOS = [ { pausa: 2600, dur: 750, ultimo: 4200 }, { pausa: 1000, dur: 480, ultimo: 2400 }, { pausa: 450, dur: 300, ultimo: 1600 } ];
+    var ritmo = RITMOS[1], cascada = false, paquetes = [], bucleCascada = 0, ultimoSpawn = 0;
     var jugando = !reducido, visible = false, temporizador = null, anim = 0, modoMovil = null;
     var els = { nodos: {}, aristas: {}, etiquetas: {} }, svg, paquete, geo = {};
 
@@ -720,7 +733,7 @@
         var lg = d.logo ? LOGOS[d.logo] : null;
         var icGen = '<span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + d.ic + '"/></svg></span>';
         var insignia = lg ? '<span class="lg insignia' + (d.logo === "odoo" ? " ancho" : "") + '" title="' + lg.app + '">' + lg.svg + '</span>' : "";
-        var b = el("button", { type: "button", "class": "nodo t-" + d.t + (p.w < 112 ? " compacto" : ""), "data-id": id });
+        var b = el("button", { type: "button", "class": "nodo t-" + d.t + (p.w < 112 ? " compacto" : "") + (p.w >= 146 ? " amplio" : ""), "data-id": id });
         b.innerHTML = icGen + '<span class="tx"><span class="nm"></span></span>' + insignia;
         b.style.left = p.x + "px"; b.style.top = p.y + "px"; b.style.width = p.w + "px"; b.style.height = p.h + "px";
         b.querySelector(".nm").textContent = d.nm;
@@ -765,7 +778,7 @@
         programar();
       }
       if (!animar || reducido || !arista) { llegar(); return; }
-      var largo = arista.getTotalLength(), t0 = null, dur = 750;
+      var largo = arista.getTotalLength(), t0 = null, dur = ritmo.dur;
       (function frame(t) {
         if (token !== anim) return;
         if (t0 === null) t0 = t;
@@ -779,7 +792,7 @@
       clearTimeout(temporizador);
       if (!jugando || !visible) return;
       var ultimo = idx === seq.length - 1;
-      temporizador = setTimeout(function () { mover(ultimo ? 0 : idx + 1, !ultimo); }, ultimo ? 4200 : 2600);
+      temporizador = setTimeout(function () { mover(ultimo ? 0 : idx + 1, !ultimo); }, ultimo ? ritmo.ultimo : ritmo.pausa);
     }
     function irANodo(id) {
       var i = -1, k;
@@ -793,11 +806,53 @@
     function cambiarEscenario(nuevo, reproducir) {
       esc = nuevo; seq = ESCENARIOS[nuevo];
       document.querySelectorAll(".caso .escenarios button").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-esc") === nuevo ? "true" : "false"); });
-      if (reproducir) { jugando = !reducido; botonPlay(); mover(0, false); }
+      if (cascada) { mover(seq.length - 1, false); estado(false); paquetes.forEach(function (p) { p.c.remove(); }); paquetes = []; }
+      else if (reproducir) { jugando = !reducido; botonPlay(); mover(0, false); }
     }
 
     document.querySelectorAll(".caso .escenarios button").forEach(function (b) {
       b.addEventListener("click", function () { cambiarEscenario(b.getAttribute("data-esc"), true); });
+    });
+
+    function cascadaFrame(t) {
+      if (!cascada) return;
+      if (paquetes.length && paquetes[0].c.ownerSVGElement !== svg) paquetes = [];
+      if (visible && !reducido && t - ultimoSpawn > 850) {
+        ultimoSpawn = t;
+        var c = el("circle", { "class": "paquete", r: "6.5", cx: "-20", cy: "-20" }, true);
+        svg.appendChild(c); paquetes.push({ c: c, k: 1, t0: null });
+      }
+      paquetes = paquetes.filter(function (p) {
+        var a = els.aristas[seq[p.k] && seq[p.k].e];
+        if (!a) { p.c.remove(); return false; }
+        if (p.t0 === null) p.t0 = t;
+        var k = Math.min(1, (t - p.t0) / 520), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+        var pt = a.getPointAtLength(a.getTotalLength() * e);
+        p.c.setAttribute("cx", pt.x); p.c.setAttribute("cy", pt.y);
+        if (k >= 1) {
+          var nodo = els.nodos[seq[p.k].n];
+          if (nodo) { nodo.classList.add("activo"); setTimeout(function () { nodo.classList.remove("activo"); }, 380); }
+          p.k++; p.t0 = null;
+          if (p.k >= seq.length) { p.c.remove(); return false; }
+        }
+        return true;
+      });
+      bucleCascada = requestAnimationFrame(cascadaFrame);
+    }
+    function aplicarRitmo(m) {
+      cascada = false; cancelAnimationFrame(bucleCascada);
+      paquetes.forEach(function (p) { p.c.remove(); }); paquetes = [];
+      document.querySelectorAll(".caso .sel-ritmo button").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-r") === String(m) ? "true" : "false"); });
+      if (m === 3) {
+        cascada = true; jugando = false; clearTimeout(temporizador);
+        mover(seq.length - 1, false); estado(false);
+        bucleCascada = requestAnimationFrame(cascadaFrame);
+      } else {
+        ritmo = RITMOS[m]; jugando = !reducido; mover(0, false);
+      }
+    }
+    document.querySelectorAll(".caso .sel-ritmo button").forEach(function (b) {
+      b.addEventListener("click", function () { aplicarRitmo(parseInt(b.getAttribute("data-r"), 10)); });
     });
 
     pintar();
@@ -806,7 +861,7 @@
     var redim;
     window.addEventListener("resize", function () {
       clearTimeout(redim);
-      redim = setTimeout(function () { if (lienzo.clientWidth !== geo.W) { pintar(); estado(true); } }, 120);
+      redim = setTimeout(function () { if (lienzo.clientWidth !== geo.W) { pintar(); estado(!cascada); } }, 120);
     });
     if ("IntersectionObserver" in window) {
       new IntersectionObserver(function (en) {
