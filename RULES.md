@@ -32,7 +32,7 @@ Referencias de Tatiana: fondos crema, verdes salvia y melocotón o terracota sua
 ## Estructura de la landing
 
 1. Nombre: Tatiana Sánchez Gómez, Madrid.
-2. Titular exacto: "Automatizo la facturación, los presupuestos y el papeleo administrativo de pequeños negocios para que dejen de perder horas".
+2. Titular exacto: "Procesos más claros en tu negocio, menos horas perdidas".
 3. Marcador de la foto de Tatiana. Ella la aportará. No generar una foto.
 4. Hueco para el vídeo corto de anuncio. El vídeo del curso de Agustín Medina no es la demo.
 5. Tres fases: piloto de una semana por 2.000 € (ancla, nunca gratis; 1.500 € solo si el cliente se resiste de verdad); proyecto completo; cuota mensual de 300 a 800 €.
