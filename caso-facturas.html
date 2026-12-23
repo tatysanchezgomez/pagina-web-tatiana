@@ -289,9 +289,9 @@
   .caso .caso-grid > .lienzo-caja { border-radius: 0; border-left: 0; border-right: 0; box-shadow: none; }
   .caso .caso-grid > .caso-panel { width: calc(100% - 64px); max-width: 1076px; margin: 24px auto 0; }
   @media (max-width: 720px) { .caso .caso-grid > .caso-panel { width: calc(100% - 40px); } }
-  .caso .lienzo-caja { padding: 0; overflow: hidden; }
+  .caso .lienzo-caja { padding: 0; overflow: hidden; background-color: var(--f-fondo-lienzo); background-image: radial-gradient(var(--f-puntos) 1.2px, transparent 1.4px); background-size: 22px 22px; }
   .caso .lienzo-caja:hover, .caso .caso-panel:hover { transform: none; }
-  .caso .lienzo-barra { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 22px; border-bottom: 1px solid var(--f-li); }
+  .caso .lienzo-barra { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 12px; padding: 16px 22px 4px; }
   .caso .lienzo-titulo { font-size: 14px; color: var(--f-su); }
   .caso .lienzo-titulo b { color: var(--f-tx); font-weight: var(--f-peso); }
   .caso .escenarios { display: inline-flex; padding: 4px; gap: 4px; border: 1px solid var(--f-li); border-radius: 999px; background: var(--f-bl); }
@@ -303,9 +303,6 @@
   .caso .escenarios button[aria-pressed="true"] { background: var(--f-bt); color: #fff; }
   .caso .lienzo {
     position: relative; margin: 0; width: 100%;
-    background-color: var(--f-fondo-lienzo);
-    background-image: radial-gradient(var(--f-puntos) 1.2px, transparent 1.4px);
-    background-size: 22px 22px;
   }
   .caso .lineas { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
   .caso .lineas .arista { fill: none; stroke: var(--f-lin-fu); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: stroke .3s ease, stroke-width .3s ease; }
@@ -357,7 +354,7 @@
   .caso .t-export { --nodo-bg: var(--n-exp-bg); --nodo-bd: var(--n-exp-bd); }
   .caso .t-decision { --nodo-bg: var(--n-dec-bg); --nodo-bd: var(--n-dec-bd); }
   .caso .t-manual { --nodo-bg: var(--n-man-bg); --nodo-bd: var(--n-man-bd); }
-  .caso .leyenda { list-style: none; margin: 0; padding: 14px 22px 18px; display: flex; flex-wrap: wrap; gap: 8px 22px; border-top: 1px solid var(--f-li); font-size: 13px; color: var(--f-su); }
+  .caso .leyenda { list-style: none; margin: 0; padding: 8px 22px 20px; display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 13px; color: var(--f-su); }
   .caso .leyenda li { display: inline-flex; align-items: center; gap: 8px; }
   .caso .leyenda i { width: 14px; height: 14px; border-radius: 5px; border: 1.5px solid var(--nodo-bd); background: var(--nodo-bg); }
   .caso .caso-panel { display: grid; grid-template-columns: 1.25fr 1fr; gap: 36px; align-items: start; }
@@ -408,12 +405,12 @@
   .caso .problema p { margin: 0 0 12px; font-size: 17px; color: var(--f-su); }
   .caso .problema p:last-child { margin-bottom: 0; }
   .caso .problema b { color: var(--f-tx); font-weight: var(--f-peso); }
-  .caso .tres { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .caso .tres { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; }
   .caso .tres .n { display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--f-ch); color: var(--f-tx); font-weight: 700; margin-bottom: 14px; }
   .caso .tres h3 { font-size: 20px; margin-bottom: 8px; }
   .caso .tres p { margin: 0; color: var(--f-su); font-size: 15.5px; }
   .caso .comparacion { width: 100%; border-collapse: collapse; font-size: 16px; }
-  .caso .comparacion th, .caso .comparacion td { text-align: left; padding: 14px 12px; border-bottom: 1px solid var(--f-li); vertical-align: top; }
+  .caso .comparacion th, .caso .comparacion td { text-align: left; padding: 18px 12px; vertical-align: top; }
   .caso .comparacion th { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--f-su); }
   .caso .comparacion tr:last-child td { border-bottom: 0; }
   .caso .comparacion td:last-child { color: var(--f-tx); }
@@ -482,7 +479,6 @@
       <div class="caso-grid">
         <div class="tarjeta lienzo-caja revelar">
           <div class="lienzo-barra">
-            <p class="lienzo-titulo"><b>Registro de facturas de proveedores</b> · una factura de principio a fin</p>
             <div class="escenarios" role="group" aria-label="Escenario">
               <button type="button" data-esc="ok" aria-pressed="true">Todo correcto</button>
               <button type="button" data-esc="ko" aria-pressed="false">Hay un error</button>
@@ -499,7 +495,7 @@
         </div>
         </div>
 
-        <div class="tres" style="margin-top:24px;">
+        <div class="tres" style="margin-top:44px;">
           <div class="tarjeta revelar"><span class="n">1</span><h3>Detecté la oportunidad</h3><p>Entendiendo cómo trabajaba el negocio, identifiqué dónde la automatización podía generar más impacto.</p></div>
           <div class="tarjeta revelar d1"><span class="n">2</span><h3>Diseñé la solución</h3><p>Convertí el proceso manual en un flujo de extracción, validación, control de precios y contabilización.</p></div>
           <div class="tarjeta revelar d2"><span class="n">3</span><h3>La llevé a producción</h3><p>Construí el sistema con Make, Gemini y Apps Script y lo fui ajustando con facturas reales.</p></div>
