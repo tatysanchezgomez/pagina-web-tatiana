@@ -95,3 +95,5 @@ Las entregas son en una semana, con plantillas y demos reutilizables.
 - Confirmar con el cliente que puede aparecer su nombre (Tienda Mundo Azucarado) en la web.
 
 - Caso 01: los logos de Drive, Gemini y Sheets van como insignia en la esquina del nodo (elegido por Tatiana). Falta decidir cómo mostrar las herramientas en la página del caso (ahora está en «Quitar», con un selector temporal de opciones).
+
+- Caso 01: quitado el nodo «Compara con el maestro de precios» del flujo (a petición de Tatiana). Herramientas: opción 2 (logos con nombre, sin recuadro). Pendiente: revisar el paso «Excel al programa de gestión»; la tabla de resultado y el texto del problema aún mencionan el maestro de precios.
