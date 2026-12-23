@@ -489,9 +489,9 @@
           <ul class="leyenda" aria-label="Leyenda">
             <li class="t-inicio"><i></i>Inicio</li>
             <li class="t-auto"><i></i>Automático</li>
-            <li class="t-export"><i></i>Exportación / fin</li>
-            <li class="t-decision"><i></i>Decisión humana</li>
-            <li class="t-manual"><i></i>Paso manual</li>
+            <li class="t-export"><i></i>Fin</li>
+            <li class="t-decision"><i></i>Comprobación</li>
+            <li class="t-manual"><i></i>Interviene una persona</li>
           </ul>
         </div>
         </div>
@@ -571,47 +571,47 @@
     var NODOS = {
       inicio:   { t: "inicio",   tag: "Inicio",           nm: "Llega una factura",               ic: "M4 6h16v12H4z M4 7l8 6 8-6",
                   h: "Llega una factura", p: "El proveedor entrega la factura. Antes se revisaba en papel, línea por línea. Aquí empieza el flujo." },
-      drive:    { logo: "drive", t: "manual",   tag: "Manual · dueño",    nm: "La persona encargada la sube a Drive",        ic: "M12 16V5 M7 9l5-5 5 5 M5 19h14",
-                  h: "La persona encargada la sube a Drive", p: "La sube a una carpeta de Google Drive, en JPG o PDF. Es el único paso manual al principio." },
+      drive:    { logo: "drive", t: "manual",   tag: "Manual · dueño",    nm: "Se sube a una carpeta de Drive",        ic: "M12 16V5 M7 9l5-5 5 5 M5 19h14",
+                  h: "Se sube a una carpeta de Drive", p: "La persona encargada deja la factura, en JPG o PDF, en una carpeta de Google Drive. Es el único paso manual al principio." },
       gemini:   { logo: "gemini", t: "auto",     tag: "Automático · IA",   nm: "Gemini lee y extrae los datos",   ic: "M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z",
                   h: "Gemini lee y extrae los datos", p: "Gemini lee la imagen o el PDF y saca los datos de cada línea de la factura. Admite hasta 30 líneas por factura." },
       sheets:   { logo: "sheets", t: "auto",     tag: "Automático",        nm: "Datos guardados en Google Sheets", ic: "M4 4h16v16H4z M4 10h16 M4 15h16 M10 4v16",
                   h: "Los datos se guardan en Google Sheets", p: "Cada factura queda ordenada en una hoja. Con el tiempo es el histórico de compras y precios." },
-      excel:    { t: "export",   tag: "Exportación",       nm: "Excel al programa de gestión",    ic: "M4 5v14 M9 12h11 M16 8l4 4-4 4",
-                  h: "Excel exportado al programa de gestión", p: "Se exporta un Excel con las facturas, listo para cargarlo en el programa de gestión." },
-      decision: { t: "decision", tag: "Decisión humana",   nm: "¿El dueño aprueba?",              ic: "M12 3l9 9-9 9-9-9z M12 9v4 M12 16h.01",
-                  h: "¿El dueño aprueba?", p: "Revisa los datos antes de contabilizar. La decisión final es suya, no de la IA." },
-      odoo:     { t: "export",   tag: "Fin",               nm: "Factura contabilizada en Odoo",   ic: "M5 12l5 5 9-10",
-                  h: "Factura contabilizada en Odoo", p: "Si todo está bien, la factura queda contabilizada en Odoo. Aquí termina el flujo." },
-      corregir: { t: "manual",   tag: "Corrección manual", nm: "Corregir y enviar",               ic: "M4 20l4-1 11-11-3-3L5 16z",
-                  h: "Corregir y enviar", p: "Si algo no cuadra, se corrige a mano y la factura vuelve a la carpeta de Drive." }
+      script:   { t: "auto",     tag: "",                 nm: "Apps Script archiva y comprueba",  ic: "M8 7l-5 5 5 5 M16 7l5 5-5 5 M14 4l-4 16",
+                  h: "Apps Script archiva y comprueba", p: "Un script detrás de la hoja guarda la factura en la carpeta de su proveedor y del mes que toca, y comprueba que las cifras cuadran. Lo hace el script y no Make para no gastar créditos." },
+      decision: { t: "decision", tag: "",                 nm: "¿Cuadra todo?",                   ic: "M12 3l9 9-9 9-9-9z M12 9v4 M12 16h.01",
+                  h: "¿Cuadra todo?", p: "El script comprueba datos obligatorios, importes y líneas. Si todo cuadra, la factura pasa sola a Odoo. Nadie tiene que intervenir." },
+      odoo:     { t: "export",   tag: "",                 nm: "Odoo: el cliente revisa y aprueba", ic: "M5 12l5 5 9-10",
+                  h: "Odoo: el cliente revisa y aprueba", p: "La factura llega a Odoo con su PDF adjunto. El cliente la revisa y la aprueba. Es el único momento en que una persona interviene cuando todo ha ido bien." },
+      corregir: { t: "manual",   tag: "Corrección manual", nm: "Se corrige a mano",               ic: "M4 20l4-1 11-11-3-3L5 16z",
+                  h: "Se corrige a mano", p: "Solo si algo no cuadra: un importe negativo o a cero, un dato que falta… El dueño lo corrige y la factura vuelve a la carpeta de Drive." }
     };
     var LOGOS = {
       drive:  { app: "Google Drive",  svg: '<svg viewBox="0 0 256 229" aria-hidden="true"><path fill="#0066da" d="m19.354 196.034l11.29 19.5c2.346 4.106 5.718 7.332 9.677 9.678q17.009-21.591 23.68-33.137q6.77-11.717 16.641-36.655q-26.604-3.502-40.32-3.502q-13.165 0-40.322 3.502c0 4.545 1.173 9.09 3.519 13.196z"/><path fill="#ea4335" d="M215.681 225.212c3.96-2.346 7.332-5.572 9.677-9.677l4.692-8.064l22.434-38.855a26.57 26.57 0 0 0 3.518-13.196q-27.315-3.502-40.247-3.502q-13.899 0-40.248 3.502q9.754 25.075 16.422 36.655q6.724 11.683 23.752 33.137"/><path fill="#00832d" d="M128.001 73.311q19.68-23.768 27.125-36.655q5.996-10.377 13.196-33.137C164.363 1.173 159.818 0 155.126 0h-54.25C96.184 0 91.64 1.32 87.68 3.519q9.16 26.103 15.544 37.154q7.056 12.213 24.777 32.638"/><path fill="#2684fc" d="M175.36 155.42H80.642l-40.32 69.792c3.958 2.346 8.503 3.519 13.195 3.519h148.968c4.692 0 9.238-1.32 13.196-3.52z"/><path fill="#00ac47" d="M128.001 73.311L87.681 3.52c-3.96 2.346-7.332 5.571-9.678 9.677L3.519 142.224A26.57 26.57 0 0 0 0 155.42h80.642z"/><path fill="#ffba00" d="m215.242 77.71l-37.243-64.514c-2.345-4.106-5.718-7.331-9.677-9.677l-40.32 69.792l47.358 82.109h80.496c0-4.546-1.173-9.09-3.519-13.196z"/></svg>' },
       gemini: { app: "Gemini", svg: '<svg viewBox="0 0 65 65" aria-hidden="true"><defs><linearGradient id="gmGrad" x1="18.447" x2="52.153" y1="43.42" y2="15.004" gradientUnits="userSpaceOnUse"><stop stop-color="#4893fc"/><stop offset=".27" stop-color="#4893fc"/><stop offset=".777" stop-color="#969dff"/><stop offset="1" stop-color="#bd99fe"/></linearGradient></defs><path fill="url(#gmGrad)" d="M32.447 0c.68 0 1.273.465 1.439 1.125a39 39 0 0 0 1.999 5.905q3.23 7.5 8.854 13.125q5.627 5.626 13.125 8.855a39 39 0 0 0 5.906 1.999c.66.166 1.124.758 1.124 1.438s-.464 1.273-1.125 1.439a39 39 0 0 0-5.905 1.999q-7.5 3.23-13.125 8.854q-5.625 5.627-8.854 13.125a39 39 0 0 0-2 5.906a1.485 1.485 0 0 1-1.438 1.124c-.68 0-1.272-.464-1.438-1.125a39 39 0 0 0-2-5.905q-3.227-7.5-8.854-13.125q-5.625-5.625-13.125-8.854a39 39 0 0 0-5.905-2A1.485 1.485 0 0 1 0 32.448c0-.68.465-1.272 1.125-1.438a39 39 0 0 0 5.905-2q7.5-3.228 13.125-8.854q5.626-5.624 8.855-13.125a39 39 0 0 0 1.999-5.905A1.485 1.485 0 0 1 32.447 0"/></svg>' },
       sheets: { app: "Google Sheets", svg: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#0f9d58" d="M6 1.5h8.2L20 7.3V20.5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-17a2 2 0 0 1 2-2z"/><path fill="#87ceac" d="M14.2 1.5L20 7.3h-4.2a1.6 1.6 0 0 1-1.6-1.6z"/><path fill="#fff" d="M7.4 11.2h9.2v7.4H7.4zm1.2 1.2v1.5h2.2v-1.5zm3.4 0v1.5h3.4v-1.5zM8.6 15.1v1.6h2.2v-1.6zm3.4 0v1.6h3.4v-1.6z" fill-rule="evenodd"/></svg>' }
     };
-    var PRINCIPAL = ["inicio", "drive", "gemini", "sheets", "excel", "decision", "odoo"];
+    var PRINCIPAL = ["inicio", "drive", "gemini", "sheets", "script", "decision", "odoo"];
     // Aristas: id, de, a, etiqueta opcional, lateral (línea discontinua)
     var ARISTAS = [
       { id: "e1", de: "inicio",   a: "drive" },
       { id: "e2", de: "drive",    a: "gemini" },
       { id: "e3", de: "gemini",   a: "sheets" },
-      { id: "e4", de: "sheets",   a: "excel" },
-      { id: "e5", de: "excel",    a: "decision" },
+      { id: "e4", de: "sheets",   a: "script" },
+      { id: "e5", de: "script",   a: "decision" },
       { id: "e6", de: "decision", a: "odoo", et: "Sí" },
       { id: "e7", de: "decision", a: "corregir", et: "No" },
       { id: "e8", de: "corregir", a: "drive", bucle: true }
     ];
     var BASE = [
       { n: "inicio" }, { n: "drive", e: "e1" }, { n: "gemini", e: "e2" }, { n: "sheets", e: "e3" },
-      { n: "excel", e: "e4" }, { n: "decision", e: "e5" }
+      { n: "script", e: "e4" }, { n: "decision", e: "e5" }
     ];
     var ESCENARIOS = {
       ok: BASE.concat([{ n: "odoo", e: "e6" }]),
       ko: BASE.concat([
         { n: "corregir", e: "e7" },
-        { n: "drive", e: "e8", h: "Vuelve a la carpeta de Drive", p: "La factura corregida entra otra vez y repite el recorrido: Gemini, Sheets, Excel y revisión. Solo contabiliza cuando el dueño aprueba." }
+        { n: "drive", e: "e8", h: "Vuelve a la carpeta de Drive", p: "La factura corregida entra otra vez y repite el recorrido: Gemini, Sheets y comprobación. Si ahora cuadra, pasa a Odoo." }
       ])
     };
 
