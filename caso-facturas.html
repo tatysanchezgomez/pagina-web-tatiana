@@ -334,6 +334,8 @@
   .caso .nodo .ic svg { width: 17px; height: 17px; stroke: var(--f-tx); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
   .caso .nodo .tx { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
   .caso .nodo .nm { font-size: 13px; font-weight: var(--f-peso); line-height: 1.25; }
+  .caso .nodo.t-decision { padding: 8px 8px; gap: 7px; }
+  .caso .nodo.t-decision .nm { white-space: nowrap; font-size: 12.5px; }
   .caso .nodo .tg { font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--f-su); line-height: 1.2; }
   .caso .herr .h-2 { display: flex; flex-wrap: wrap; gap: 28px 56px; margin-top: 8px; }
   .caso .bloque.herr > h2 { margin-bottom: 34px; }
@@ -344,6 +346,7 @@
   .caso .nodo .lg { flex: none; display: grid; place-items: center; width: 22px; height: 22px; }
   .caso .nodo .lg svg { width: 100%; height: 100%; display: block; }
   .caso .nodo .lg.insignia { position: absolute; top: -13px; right: -11px; width: 30px; height: 30px; padding: 6px; border-radius: 50%; background: #fff; border: 1px solid var(--f-li); box-shadow: 0 4px 10px -4px rgba(21,48,79,.35); }
+  .caso .nodo .lg.insignia.ancho { width: 52px; height: 26px; border-radius: 999px; padding: 6px 10px; right: -14px; }
   .caso .nodo.vert { flex-direction: column; justify-content: center; text-align: center; gap: 7px; padding: 10px 8px; }
   .caso .nodo.vert .tx { align-items: center; }
   .caso .nodo.compacto .ic { display: none; }
@@ -569,7 +572,7 @@
     var reducido = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     var NODOS = {
-      inicio:   { t: "inicio",   tag: "Inicio",           nm: "Llega una factura",               ic: "M4 6h16v12H4z M4 7l8 6 8-6",
+      inicio:   { t: "inicio",   tag: "Inicio",           nm: "Llega una factura",               ic: "M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16l-3-2l-2 2l-2-2l-2 2l-2-2z M9 7h6 M9 11h6 M13 15h2",
                   h: "Llega una factura", p: "El proveedor entrega la factura. Antes se revisaba en papel, línea por línea. Aquí empieza el flujo." },
       drive:    { logo: "drive", t: "manual",   tag: "Manual · dueño",    nm: "Se sube a una carpeta de Drive",        ic: "M12 16V5 M7 9l5-5 5 5 M5 19h14",
                   h: "Se sube a una carpeta de Drive", p: "La persona encargada deja la factura, en JPG o PDF, en una carpeta de Google Drive. Es el único paso manual al principio." },
@@ -577,18 +580,20 @@
                   h: "Gemini lee y extrae los datos", p: "Gemini lee la imagen o el PDF y saca los datos de cada línea de la factura. Admite hasta 30 líneas por factura." },
       sheets:   { logo: "sheets", t: "auto",     tag: "Automático",        nm: "Datos guardados en Google Sheets", ic: "M4 4h16v16H4z M4 10h16 M4 15h16 M10 4v16",
                   h: "Los datos se guardan en Google Sheets", p: "Cada factura queda ordenada en una hoja. Con el tiempo es el histórico de compras y precios." },
-      script:   { t: "auto",     tag: "",                 nm: "Apps Script archiva y comprueba",  ic: "M8 7l-5 5 5 5 M16 7l5 5-5 5 M14 4l-4 16",
+      script:   { logo: "script", t: "auto",     tag: "",                 nm: "Apps Script archiva y comprueba",  ic: "M8 7l-5 5 5 5 M16 7l5 5-5 5 M14 4l-4 16",
                   h: "Apps Script archiva y comprueba", p: "Un script detrás de la hoja guarda la factura en la carpeta de su proveedor y del mes que toca, y comprueba que las cifras cuadran. Lo hace el script y no Make para no gastar créditos." },
-      decision: { t: "decision", tag: "",                 nm: "¿Cuadra todo?",                   ic: "M12 3l9 9-9 9-9-9z M12 9v4 M12 16h.01",
+      decision: { t: "decision", tag: "",                 nm: "¿Cuadra todo?",                   ic: "M15 9.4a4 4 0 1 0 0 5.2 M7 12h5 M22 12a10 10 0 1 0-20 0a10 10 0 1 0 20 0",
                   h: "¿Cuadra todo?", p: "El script comprueba datos obligatorios, importes y líneas. Si todo cuadra, la factura pasa sola a Odoo. Nadie tiene que intervenir." },
-      odoo:     { t: "export",   tag: "",                 nm: "Odoo: el cliente revisa y aprueba", ic: "M5 12l5 5 9-10",
+      odoo:     { logo: "odoo", t: "export",   tag: "",                 nm: "Odoo: el cliente revisa y aprueba", ic: "M5 12l5 5 9-10",
                   h: "Odoo: el cliente revisa y aprueba", p: "La factura llega a Odoo con su PDF adjunto. El cliente la revisa y la aprueba. Es el único momento en que una persona interviene cuando todo ha ido bien." },
-      corregir: { t: "manual",   tag: "Corrección manual", nm: "Se corrige a mano",               ic: "M4 20l4-1 11-11-3-3L5 16z",
+      corregir: { t: "manual",   tag: "Corrección manual", nm: "Se corrige a mano",               ic: "M3 19q5-3 5-6c0-3-1-3-2-3s-2.032 1.085-2 3c.034 2.048 1.658 2.877 2.5 4C8 19 9 19.5 10 18q1-1.5 1.5-2.5q1.5 3.5 4 3.5H18m2-2V5c0-1.121-.879-2-2-2s-2 .879-2 2v12l2 2z M16 7h4",
                   h: "Se corrige a mano", p: "Solo si algo no cuadra: un importe negativo o a cero, un dato que falta… El dueño lo corrige y la factura vuelve a la carpeta de Drive." }
     };
     var LOGOS = {
       drive:  { app: "Google Drive",  svg: '<svg viewBox="0 0 256 229" aria-hidden="true"><path fill="#0066da" d="m19.354 196.034l11.29 19.5c2.346 4.106 5.718 7.332 9.677 9.678q17.009-21.591 23.68-33.137q6.77-11.717 16.641-36.655q-26.604-3.502-40.32-3.502q-13.165 0-40.322 3.502c0 4.545 1.173 9.09 3.519 13.196z"/><path fill="#ea4335" d="M215.681 225.212c3.96-2.346 7.332-5.572 9.677-9.677l4.692-8.064l22.434-38.855a26.57 26.57 0 0 0 3.518-13.196q-27.315-3.502-40.247-3.502q-13.899 0-40.248 3.502q9.754 25.075 16.422 36.655q6.724 11.683 23.752 33.137"/><path fill="#00832d" d="M128.001 73.311q19.68-23.768 27.125-36.655q5.996-10.377 13.196-33.137C164.363 1.173 159.818 0 155.126 0h-54.25C96.184 0 91.64 1.32 87.68 3.519q9.16 26.103 15.544 37.154q7.056 12.213 24.777 32.638"/><path fill="#2684fc" d="M175.36 155.42H80.642l-40.32 69.792c3.958 2.346 8.503 3.519 13.195 3.519h148.968c4.692 0 9.238-1.32 13.196-3.52z"/><path fill="#00ac47" d="M128.001 73.311L87.681 3.52c-3.96 2.346-7.332 5.571-9.678 9.677L3.519 142.224A26.57 26.57 0 0 0 0 155.42h80.642z"/><path fill="#ffba00" d="m215.242 77.71l-37.243-64.514c-2.345-4.106-5.718-7.331-9.677-9.677l-40.32 69.792l47.358 82.109h80.496c0-4.546-1.173-9.09-3.519-13.196z"/></svg>' },
       gemini: { app: "Gemini", svg: '<svg viewBox="0 0 65 65" aria-hidden="true"><defs><linearGradient id="gmGrad" x1="18.447" x2="52.153" y1="43.42" y2="15.004" gradientUnits="userSpaceOnUse"><stop stop-color="#4893fc"/><stop offset=".27" stop-color="#4893fc"/><stop offset=".777" stop-color="#969dff"/><stop offset="1" stop-color="#bd99fe"/></linearGradient></defs><path fill="url(#gmGrad)" d="M32.447 0c.68 0 1.273.465 1.439 1.125a39 39 0 0 0 1.999 5.905q3.23 7.5 8.854 13.125q5.627 5.626 13.125 8.855a39 39 0 0 0 5.906 1.999c.66.166 1.124.758 1.124 1.438s-.464 1.273-1.125 1.439a39 39 0 0 0-5.905 1.999q-7.5 3.23-13.125 8.854q-5.625 5.627-8.854 13.125a39 39 0 0 0-2 5.906a1.485 1.485 0 0 1-1.438 1.124c-.68 0-1.272-.464-1.438-1.125a39 39 0 0 0-2-5.905q-3.227-7.5-8.854-13.125q-5.625-5.625-13.125-8.854a39 39 0 0 0-5.905-2A1.485 1.485 0 0 1 0 32.448c0-.68.465-1.272 1.125-1.438a39 39 0 0 0 5.905-2q7.5-3.228 13.125-8.854q5.626-5.624 8.855-13.125a39 39 0 0 0 1.999-5.905A1.485 1.485 0 0 1 32.447 0"/></svg>' },
+      script: { app: "Google Apps Script", svg: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285f4" d="M12.363 2.54a3 3 0 0 0-.376.022a2.86 2.86 0 0 0-1.589.828c-.562.58-.82 1.115-.773 1.943c-.01.264.193 1.023.272 1.274c1.115 3.546 2.09 6.75 3.26 10.279q.12.369.267.72q.03.07.048-.004q.116-.445.29-.945q1.341-3.863 2.633-7.696a.35.35 0 0 0 .004-.217a163 163 0 0 0-1.49-4.572a2.6 2.6 0 0 0-.704-.933q-.827-.69-1.842-.7Zm9.078.117a2.734 2.734 0 0 0-2.878 1.828l-4.576 13.289a2.734 2.734 0 0 0 1.695 3.475l.12.04a2.734 2.734 0 0 0 3.475-1.694L23.85 6.307a2.734 2.734 0 0 0-1.695-3.476c-.233-.1-.506-.124-.716-.174ZM12.375 3.96a1.396 1.396 0 1 1 0 2.791a1.395 1.395 0 0 1 0-2.79zm8.809.07a1.402 1.402 0 1 1 0 2.803a1.402 1.402 0 0 1 0-2.803M5.419 7.605a3 3 0 0 0-.468.052a2.7 2.7 0 0 0-1.337.627a2.62 2.62 0 0 0-.924 1.833a4 4 0 0 0 0 .648a2.52 2.52 0 0 0 .673 1.52q.331.357.732.648q4.565 3.314 9.108 6.664a.8.8 0 0 0 .158.089q.045-.064.007-.167a17 17 0 0 0-.317-1.066a533 533 0 0 1-2.02-6.251a42 42 0 0 0-.497-1.477c-.967-.849-2.078-1.6-3.023-2.302A3.85 3.85 0 0 0 6.153 7.7a2.4 2.4 0 0 0-.734-.094Zm.02 1.424a1.398 1.398 0 1 1 0 2.796a1.398 1.398 0 0 1 0-2.796m-2.458 6.792q-1.1-.008-1.927.622a2.72 2.72 0 0 0-.95 1.45a2.8 2.8 0 0 0-.09 1.04a2.74 2.74 0 0 0 .695 1.583c.664.578 1.26.85 2 .945q2.13-.008 4.262-.02h.418q3.416-.005 6.706.003q.223.008.392-.01q.09-.008.092-.077a11 11 0 0 0-.834-.653a489 489 0 0 1-6.57-4.815a.24.24 0 0 0-.14-.047q-2.01-.005-4.054-.02zm-.19 1.418a1.402 1.402 0 1 1 0 2.803a1.402 1.402 0 0 1 0-2.803m13.874.002a1.4 1.4 0 1 1 0 2.8a1.4 1.4 0 0 1 0-2.8"/></svg>' },
+      odoo:   { app: "Odoo", svg: '<svg viewBox="0 8 24 8" aria-hidden="true"><path fill="#714b67" d="M21.1 15.796a2.9 2.9 0 1 1 0-5.8a2.9 2.9 0 0 1 0 5.8m0-1.2a1.7 1.7 0 1 0 .002-3.4H21.1a1.7 1.7 0 0 0 0 3.4m-6.065 1.2a2.9 2.9 0 1 1 0-5.8a2.9 2.9 0 0 1 0 5.8m0-1.2a1.7 1.7 0 1 0 .002-3.4h-.002a1.7 1.7 0 0 0 0 3.4m-3.17-1.738c0 1.62-1.298 2.938-2.898 2.938s-2.9-1.314-2.9-2.936S7.248 10 8.968 10c.636 0 1.224.134 1.7.484v-1.68a.6.6 0 0 1 1.2 0v4.054zm-2.898 1.74a1.7 1.7 0 0 0 .002-3.4h-.002a1.7 1.7 0 0 0 0 3.4M2.9 15.796a2.9 2.9 0 1 1 0-5.8a2.9 2.9 0 0 1 0 5.8m0-1.2a1.7 1.7 0 1 0 .002-3.4H2.9a1.7 1.7 0 0 0 0 3.4"/></svg>' },
       sheets: { app: "Google Sheets", svg: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#0f9d58" d="M6 1.5h8.2L20 7.3V20.5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-17a2 2 0 0 1 2-2z"/><path fill="#87ceac" d="M14.2 1.5L20 7.3h-4.2a1.6 1.6 0 0 1-1.6-1.6z"/><path fill="#fff" d="M7.4 11.2h9.2v7.4H7.4zm1.2 1.2v1.5h2.2v-1.5zm3.4 0v1.5h3.4v-1.5zM8.6 15.1v1.6h2.2v-1.6zm3.4 0v1.6h3.4v-1.6z" fill-rule="evenodd"/></svg>' }
     };
     var PRINCIPAL = ["inicio", "drive", "gemini", "sheets", "script", "decision", "odoo"];
@@ -718,7 +723,7 @@
         var d = NODOS[id], p = P[id];
         var lg = d.logo ? LOGOS[d.logo] : null;
         var icGen = '<span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + d.ic + '"/></svg></span>';
-        var insignia = lg ? '<span class="lg insignia" title="' + lg.app + '">' + lg.svg + '</span>' : "";
+        var insignia = lg ? '<span class="lg insignia' + (d.logo === "odoo" ? " ancho" : "") + '" title="' + lg.app + '">' + lg.svg + '</span>' : "";
         var b = el("button", { type: "button", "class": "nodo t-" + d.t + (p.w < 112 ? " compacto" : ""), "data-id": id });
         b.innerHTML = icGen + '<span class="tx"><span class="nm"></span></span>' + insignia;
         b.style.left = p.x + "px"; b.style.top = p.y + "px"; b.style.width = p.w + "px"; b.style.height = p.h + "px";
