@@ -220,22 +220,25 @@
   .proyectos-grid .grupo .visual { aspect-ratio: auto; width: 220px; height: 100%; min-height: 120px; margin: 14px; flex: none; }
   .proyectos-grid .grupo .cuerpo { padding: 22px 28px; }
 
-  /* Cómo trabajo: flujo de módulos (estilo n8n) · 3 modelos con data-modelo */
-  #como-trabajo { padding-top: 24px; }
-  .selector-modelo { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; margin: 0 0 18px; font-size: 14px; color: var(--suave); }
+  /* Cómo trabajo: flujo de módulos (estilo n8n) · banda a todo el ancho · 5 modelos con data-modelo */
+  #como-trabajo { padding-top: 24px; overflow-x: clip; }
+  .selector-modelo { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; margin: 0 0 22px; font-size: 14px; color: var(--suave); }
   .selector-modelo button { font: inherit; font-weight: 600; font-size: 14px; color: var(--chip-texto); background: #fff; border: 1px solid var(--linea); border-radius: 999px; padding: 7px 16px; cursor: pointer; }
   .selector-modelo button[aria-pressed="true"] { background: var(--boton); border-color: var(--boton); color: #fff; }
-  .lienzo-metodo { position: relative; border: 1px solid var(--linea); border-radius: 28px; padding: 48px 40px 36px; background-color: #f8fbfe; background-image: radial-gradient(#c3d8ea 1.3px, transparent 1.7px); background-size: 24px 24px; box-shadow: var(--sombra); overflow: hidden; }
+  .lienzo-metodo { position: relative; width: 100vw; margin-left: calc(50% - 50vw); padding: 64px 5vw 40px; border-top: 1px solid var(--linea); border-bottom: 1px solid var(--linea); background-color: #f8fbfe; background-image: radial-gradient(#c3d8ea 1.3px, transparent 1.7px); background-size: 24px 24px; }
+  .lienzo-metodo > .dentro { max-width: 1680px; margin: 0 auto; }
   .flujo { list-style: none; margin: 0; padding: 0; position: relative; }
   .flujo .cables { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
   .flujo .cable { fill: none; stroke: #b3c9dc; stroke-width: 2; stroke-linecap: round; transition: stroke .3s ease; }
+  .flujo[data-modelo="1"] .cable { marker-end: url(#flecha); }
   .flujo .cable.hecho { stroke: var(--boton); stroke-width: 2.4; }
   .flujo .cable.vivo { stroke: var(--boton); stroke-width: 2.6; stroke-dasharray: 7 7; animation: corre 0.9s linear infinite; }
+  .flujo .paquete { fill: var(--boton); stroke: #fff; stroke-width: 2.5; filter: drop-shadow(0 2px 4px rgba(21,48,79,.3)); }
   @keyframes corre { to { stroke-dashoffset: -14; } }
   .flujo li { position: relative; z-index: 1; cursor: pointer; outline: none; }
   .flujo li:focus-visible .caja, .flujo li:focus-visible { outline: 3px solid var(--boton); outline-offset: 4px; border-radius: 18px; }
   .flujo .caja { display: grid; place-items: center; background: #fff; border: 1.5px solid #b3c9dc; transition: border-color .3s ease, box-shadow .3s ease, background .3s ease, transform .3s ease; }
-  .flujo .caja svg { width: 34px; height: 34px; stroke: #6d8aa6; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; transition: stroke .3s ease; }
+  .flujo .caja svg { width: 38%; height: 38%; stroke: #6d8aa6; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; transition: stroke .3s ease; }
   .flujo li.hecho .caja { border-color: var(--acento); }
   .flujo li.hecho .caja svg, .flujo li.activo .caja svg { stroke: var(--boton); }
   .flujo li.activo .caja { border-color: var(--boton); background: #f1f8fe; box-shadow: 0 0 0 5px rgba(79,144,198,.24), 0 14px 28px -14px rgba(21,48,79,.4); transform: scale(1.05); }
@@ -246,7 +249,8 @@
   .flujo li.hecho .p, .flujo li.activo .p.in { background: var(--boton); }
   .flujo li.activo .p.out { background: #b3c9dc; }
   .flujo li:first-of-type .p.in, .flujo li:last-of-type .p.out { display: none; }
-  .panel-paso { margin-top: 28px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 28px; background: #fff; border: 1px solid var(--linea); border-radius: 18px; padding: 20px 26px; }
+  .escenario { display: none; }
+  .panel-paso { margin: 30px auto 0; max-width: 1180px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 28px; background: #fff; border: 1px solid var(--linea); border-radius: 18px; padding: 20px 26px; }
   .panel-paso .txt { flex: 1 1 360px; min-height: 84px; }
   .panel-paso .pn { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--chip-texto); }
   .panel-paso h3 { font-size: 20px; margin: 2px 0 4px; }
@@ -256,62 +260,84 @@
   .panel-paso .ctr button.principal { background: var(--boton); border-color: var(--boton); color: #fff; }
   .panel-paso .ctr button:focus-visible, .selector-modelo button:focus-visible { outline: 3px solid var(--boton); outline-offset: 3px; }
 
-  /* Modelos 1 y 2: módulos cuadrados (escritorio) */
   @media (min-width: 900px) {
-    .flujo[data-modelo="1"], .flujo[data-modelo="2"] { --c: 84px; }
-    .flujo[data-modelo="1"] li, .flujo[data-modelo="2"] li { width: 128px; display: flex; flex-direction: column; align-items: center; text-align: center; }
-    .flujo[data-modelo="1"] .caja, .flujo[data-modelo="2"] .caja { width: var(--c); height: var(--c); border-radius: 20px; }
-    .flujo[data-modelo="1"] li:first-of-type .caja, .flujo[data-modelo="2"] li:first-of-type .caja { border-radius: 42px 16px 16px 42px; }
-    .flujo[data-modelo="1"] .etq, .flujo[data-modelo="2"] .etq { margin-top: 12px; }
-    .flujo[data-modelo="1"] .nn, .flujo[data-modelo="2"] .nn { display: block; margin-bottom: 2px; }
-    .flujo[data-modelo="1"] li p, .flujo[data-modelo="2"] li p { display: none; }
-    .flujo[data-modelo="1"] .p.in, .flujo[data-modelo="2"] .p.in { left: calc(50% - 42px - 6px); top: 36px; }
-    .flujo[data-modelo="1"] .p.out, .flujo[data-modelo="2"] .p.out { left: calc(50% + 42px - 6px); top: 36px; }
-    /* Modelo 1: una fila con escalones */
-    .flujo[data-modelo="1"] { display: flex; justify-content: space-between; align-items: flex-start; padding-bottom: 30px; }
-    .flujo[data-modelo="1"] li:nth-of-type(1) { margin-top: 70px; }
-    .flujo[data-modelo="1"] li:nth-of-type(2) { margin-top: 10px; }
-    .flujo[data-modelo="1"] li:nth-of-type(3) { margin-top: 46px; }
-    .flujo[data-modelo="1"] li:nth-of-type(4) { margin-top: 0; }
-    .flujo[data-modelo="1"] li:nth-of-type(5) { margin-top: 56px; }
-    .flujo[data-modelo="1"] li:nth-of-type(6) { margin-top: 8px; }
-    .flujo[data-modelo="1"] li:nth-of-type(7) { margin-top: 44px; }
-    .flujo[data-modelo="1"] li:nth-of-type(8) { margin-top: 0; }
-    /* Modelo 2: dos filas en serpiente */
-    .flujo[data-modelo="2"] { display: grid; grid-template-columns: repeat(4, 1fr); justify-items: center; row-gap: 74px; }
-    .flujo[data-modelo="2"] li:nth-of-type(5) { grid-column: 4; grid-row: 2; }
-    .flujo[data-modelo="2"] li:nth-of-type(6) { grid-column: 3; grid-row: 2; }
-    .flujo[data-modelo="2"] li:nth-of-type(7) { grid-column: 2; grid-row: 2; }
-    .flujo[data-modelo="2"] li:nth-of-type(8) { grid-column: 1; grid-row: 2; }
-    .flujo[data-modelo="2"] li:nth-of-type(n+5) .p.in { left: calc(50% + 42px - 6px); }
-    .flujo[data-modelo="2"] li:nth-of-type(n+5) .p.out { left: calc(50% - 42px - 6px); }
+    .flujo li p { display: none; }
+    /* Modelo 1 · Ola: una fila a todo el ancho, módulos grandes con flechas */
+    .flujo[data-modelo="1"] { --c: clamp(84px, 7vw, 120px); display: flex; justify-content: space-between; align-items: flex-start; padding-bottom: 36px; }
+    .flujo[data-modelo="1"] li { width: clamp(120px, 11vw, 170px); display: flex; flex-direction: column; align-items: center; text-align: center; }
+    .flujo[data-modelo="1"] .caja { width: var(--c); height: var(--c); border-radius: 24px; }
+    .flujo[data-modelo="1"] li:first-of-type .caja { border-radius: 60px 20px 20px 60px; }
+    .flujo[data-modelo="1"] .etq { margin-top: 14px; } .flujo[data-modelo="1"] .nn { display: block; }
+    .flujo[data-modelo="1"] .p.in { left: calc(50% - var(--c) / 2 - 6px); top: calc(var(--c) / 2 - 6px); }
+    .flujo[data-modelo="1"] .p.out { left: calc(50% + var(--c) / 2 - 6px); top: calc(var(--c) / 2 - 6px); }
+    .flujo[data-modelo="1"] li:nth-of-type(1) { margin-top: 90px; } .flujo[data-modelo="1"] li:nth-of-type(2) { margin-top: 20px; }
+    .flujo[data-modelo="1"] li:nth-of-type(3) { margin-top: 70px; } .flujo[data-modelo="1"] li:nth-of-type(4) { margin-top: 0; }
+    .flujo[data-modelo="1"] li:nth-of-type(5) { margin-top: 84px; } .flujo[data-modelo="1"] li:nth-of-type(6) { margin-top: 14px; }
+    .flujo[data-modelo="1"] li:nth-of-type(7) { margin-top: 64px; } .flujo[data-modelo="1"] li:nth-of-type(8) { margin-top: 0; }
+
+    /* Modelo 2 · Dos filas anchas: tarjetas con el texto visible */
+    .flujo[data-modelo="2"] { display: grid; grid-template-columns: repeat(4, 1fr); gap: 80px clamp(48px, 5vw, 90px); }
+    .flujo[data-modelo="2"] li { background: #fff; border: 1.5px solid #b3c9dc; border-radius: 20px; padding: 22px 24px 24px; display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; align-items: center; transition: border-color .3s ease, box-shadow .3s ease; }
+    .flujo[data-modelo="2"] li.hecho { border-color: var(--acento); }
+    .flujo[data-modelo="2"] li.activo { border-color: var(--boton); box-shadow: 0 0 0 5px rgba(79,144,198,.22), 0 16px 32px -16px rgba(21,48,79,.4); }
+    .flujo[data-modelo="2"] .caja { width: 56px; height: 56px; border-radius: 16px; grid-row: 1; transform: none !important; box-shadow: none !important; }
+    .flujo[data-modelo="2"] .etq { grid-row: 1; } .flujo[data-modelo="2"] .nn { display: block; }
+    .flujo[data-modelo="2"] h3 { font-size: 19px; }
+    .flujo[data-modelo="2"] li p { display: block; grid-column: 1 / -1; margin-top: 8px; font-size: 15px; }
+    .flujo[data-modelo="2"] .p.in { left: -7px; top: 50%; margin-top: -6px; } .flujo[data-modelo="2"] .p.out { right: -7px; left: auto; top: 50%; margin-top: -6px; }
+    .flujo[data-modelo="2"] li:nth-of-type(5) { grid-column: 4; grid-row: 2; } .flujo[data-modelo="2"] li:nth-of-type(6) { grid-column: 3; grid-row: 2; }
+    .flujo[data-modelo="2"] li:nth-of-type(7) { grid-column: 2; grid-row: 2; } .flujo[data-modelo="2"] li:nth-of-type(8) { grid-column: 1; grid-row: 2; }
+    .flujo[data-modelo="2"] li:nth-of-type(n+5) .p.in { right: -7px; left: auto; } .flujo[data-modelo="2"] li:nth-of-type(n+5) .p.out { left: -7px; right: auto; }
+
+    /* Modelo 3 · Riel: círculos numerados sobre una línea continua */
+    .flujo[data-modelo="3"] { display: flex; justify-content: space-between; padding: 40px 0 30px; }
+    .flujo[data-modelo="3"] li { width: clamp(110px, 11vw, 160px); display: flex; flex-direction: column; align-items: center; text-align: center; }
+    .flujo[data-modelo="3"] .caja { --c: 64px; width: var(--c); height: var(--c); border-radius: 50%; position: relative; }
+    .flujo[data-modelo="3"] .caja svg { width: 30px; height: 30px; }
+    .flujo[data-modelo="3"] .nn { display: block; margin-top: 14px; }
+    .flujo[data-modelo="3"] .p.in { left: calc(50% - 32px - 6px); top: 26px; } .flujo[data-modelo="3"] .p.out { left: calc(50% + 32px - 6px); top: 26px; }
+    .flujo[data-modelo="3"] .cable { stroke-width: 3; } .flujo[data-modelo="3"] .cable.hecho, .flujo[data-modelo="3"] .cable.vivo { stroke-width: 4; }
+    /* Modelo 4 · Escenario: pasos pequeños arriba y el paso activo en grande */
+    .flujo[data-modelo="4"] { --c: 68px; display: flex; justify-content: space-between; padding: 6px 0 34px; max-width: 1400px; margin: 0 auto; }
+    .flujo[data-modelo="4"] li { width: 110px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+    .flujo[data-modelo="4"] .caja { width: var(--c); height: var(--c); border-radius: 20px; }
+    .flujo[data-modelo="4"] .etq { margin-top: 10px; } .flujo[data-modelo="4"] .nn { display: block; } .flujo[data-modelo="4"] h3 { font-size: 14px; }
+    .flujo[data-modelo="4"] .p.in { left: calc(50% - 34px - 6px); top: 28px; } .flujo[data-modelo="4"] .p.out { left: calc(50% + 34px - 6px); top: 28px; }
+    .flujo[data-modelo="4"] ~ .escenario { display: grid; grid-template-columns: auto 1fr; gap: 12px 40px; align-items: center; max-width: 1180px; margin: 0 auto; background: #fff; border: 1.5px solid var(--boton); border-radius: 26px; padding: 40px 48px; box-shadow: 0 0 0 6px rgba(79,144,198,.16), var(--sombra); }
+    .escenario .gran { width: 120px; height: 120px; border-radius: 30px; background: #f1f8fe; border: 1.5px solid var(--boton); display: grid; place-items: center; }
+    .escenario .gran svg { width: 56px; height: 56px; stroke: var(--boton); fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+    .escenario .e-n { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 14px; color: #6d8aa6; }
+    .escenario h3 { font-size: clamp(26px, 3vw, 38px); margin: 4px 0 8px; }
+    .escenario .e-p { font-size: clamp(17px, 1.6vw, 21px); color: var(--suave); max-width: 60ch; }
+    .escenario.cambia .gran, .escenario.cambia .e-t { animation: entra .45s ease both; }
+    @keyframes entra { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+    .flujo[data-modelo="4"] ~ .panel-paso .txt { display: none; } .flujo[data-modelo="4"] ~ .panel-paso { justify-content: center; background: transparent; border: 0; padding-top: 0; }
+
+    /* Modelo 5 · Zigzag: módulos tipo n8n (icono + título) en dos alturas */
+    .flujo[data-modelo="5"] { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); row-gap: 96px; padding: 10px 0 20px; }
+    .flujo[data-modelo="5"] li { width: clamp(176px, 14.5vw, 230px); justify-self: center; display: flex; align-items: center; gap: 12px; background: #fff; border: 1.5px solid #b3c9dc; border-radius: 16px; padding: 10px 16px 10px 10px; transition: border-color .3s ease, box-shadow .3s ease, transform .3s ease; }
+    .flujo[data-modelo="5"] li:nth-of-type(odd) { grid-row: 1; } .flujo[data-modelo="5"] li:nth-of-type(even) { grid-row: 2; }
+    .flujo[data-modelo="5"] li:nth-of-type(1) { grid-column: 1; } .flujo[data-modelo="5"] li:nth-of-type(2) { grid-column: 2; } .flujo[data-modelo="5"] li:nth-of-type(3) { grid-column: 3; } .flujo[data-modelo="5"] li:nth-of-type(4) { grid-column: 4; }
+    .flujo[data-modelo="5"] li:nth-of-type(5) { grid-column: 5; } .flujo[data-modelo="5"] li:nth-of-type(6) { grid-column: 6; } .flujo[data-modelo="5"] li:nth-of-type(7) { grid-column: 7; } .flujo[data-modelo="5"] li:nth-of-type(8) { grid-column: 8; }
+    .flujo[data-modelo="5"] li.hecho { border-color: var(--acento); }
+    .flujo[data-modelo="5"] li.activo { border-color: var(--boton); transform: scale(1.06); box-shadow: 0 0 0 5px rgba(79,144,198,.22), 0 16px 32px -16px rgba(21,48,79,.4); }
+    .flujo[data-modelo="5"] .caja { width: 48px; height: 48px; flex: none; border-radius: 12px; transform: none !important; box-shadow: none !important; background: #f1f8fe; }
+    .flujo[data-modelo="5"] h3 { font-size: 15px; } .flujo[data-modelo="5"] .nn { display: block; font-size: 12px; }
+    .flujo[data-modelo="5"] li:nth-of-type(odd) .p.in, .flujo[data-modelo="5"] li:nth-of-type(odd) .p.out { left: calc(50% - 6px); bottom: -7px; top: auto; }
+    .flujo[data-modelo="5"] li:nth-of-type(even) .p.in, .flujo[data-modelo="5"] li:nth-of-type(even) .p.out { left: calc(50% - 6px); top: -7px; }
   }
-  /* Modelo 3 y móvil: tarjetas en columna */
-  @media (max-width: 899.98px) { .flujo[data-modelo] { --tarjeta: 1; } }
-  .flujo[data-modelo="3"] { display: flex; flex-direction: column; gap: 52px; }
-  .flujo[data-modelo="3"] li { width: 46%; background: #fff; border: 1px solid #b3c9dc; border-radius: 16px; padding: 18px 22px 20px; box-shadow: 0 10px 26px -16px rgba(21,48,79,.35); display: block; transition: border-color .3s ease, box-shadow .3s ease, opacity .3s ease; opacity: .65; }
-  .flujo[data-modelo="3"] li:nth-of-type(odd) { align-self: flex-start; }
-  .flujo[data-modelo="3"] li:nth-of-type(even) { align-self: flex-end; }
-  .flujo[data-modelo="3"] li.hecho { opacity: .95; border-color: var(--acento); }
-  .flujo[data-modelo="3"] li.activo { opacity: 1; border-color: var(--boton); box-shadow: 0 0 0 4px rgba(79,144,198,.22), 0 14px 30px -14px rgba(21,48,79,.4); }
-  .flujo[data-modelo="3"] .caja { display: none; }
-  .flujo[data-modelo="3"] .nn { margin-right: 8px; }
-  .flujo[data-modelo="3"] .etq { display: block; }
-  .flujo[data-modelo="3"] h3 { display: inline; font-size: 19px; }
-  .flujo[data-modelo="3"] li p { margin-top: 6px; font-size: 14.5px; }
-  .flujo[data-modelo="3"] .p.in { left: calc(50% - 6px); top: -7px; }
-  .flujo[data-modelo="3"] .p.out { left: calc(50% - 6px); bottom: -7px; }
-  .flujo[data-modelo="3"] ~ .panel-paso .txt { display: none; }
+
+  /* Móvil: tarjetas en columna, sea cual sea el modelo */
   @media (max-width: 899.98px) {
-    .lienzo-metodo { padding: 32px 16px 24px; }
+    .lienzo-metodo { padding: 36px 16px 28px; }
     .flujo[data-modelo] { display: flex; flex-direction: column; gap: 40px; }
-    .flujo[data-modelo] li { width: 100%; align-self: stretch !important; background: #fff; border: 1px solid #b3c9dc; border-radius: 16px; padding: 16px 18px 18px; display: block; margin-top: 0 !important; }
+    .flujo[data-modelo] li { width: 100%; background: #fff; border: 1px solid #b3c9dc; border-radius: 16px; padding: 16px 18px 18px; display: block; }
     .flujo[data-modelo] li.activo { border-color: var(--boton); box-shadow: 0 0 0 4px rgba(79,144,198,.22); }
     .flujo[data-modelo] .caja { display: none; }
     .flujo[data-modelo] .nn { margin-right: 8px; }
     .flujo[data-modelo] h3 { display: inline; font-size: 18px; }
     .flujo[data-modelo] li p { display: block; margin-top: 6px; font-size: 14.5px; }
-    .flujo[data-modelo] .p.in { left: calc(50% - 6px); top: -7px; right: auto; }
+    .flujo[data-modelo] .p.in { left: calc(50% - 6px); top: -7px; }
     .flujo[data-modelo] .p.out { left: calc(50% - 6px); bottom: -7px; top: auto; }
     .flujo ~ .panel-paso .txt { display: none; }
     .selector-modelo { display: none; }
@@ -320,7 +346,7 @@
     .proyectos-grid .grupo { flex-direction: column; align-items: stretch; }
     .proyectos-grid .grupo .visual { width: auto; height: auto; min-height: 0; aspect-ratio: 5 / 1; }
   }
-  @media (prefers-reduced-motion: reduce) { .flujo .cable.vivo { animation: none; } .flujo .caja { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .flujo .cable.vivo { animation: none; } .flujo .caja { transition: none; } .escenario.cambia .gran, .escenario.cambia .e-t { animation: none; } }
 
   /* Herramientas */
   .herramientas { background: linear-gradient(180deg, #dff0fa 0%, #d3e9f7 100%); }
@@ -460,11 +486,14 @@
       </div>
       <!-- Selector temporal de modelo: se quitará cuando Tatiana elija uno -->
       <div class="selector-modelo" role="group" aria-label="Elegir modelo del flujo">Modelo:
-        <button type="button" data-m="1" aria-pressed="true">1 · Una fila</button>
+        <button type="button" data-m="1" aria-pressed="true">1 · Ola</button>
         <button type="button" data-m="2" aria-pressed="false">2 · Dos filas</button>
-        <button type="button" data-m="3" aria-pressed="false">3 · Tarjetas</button>
+        <button type="button" data-m="3" aria-pressed="false">3 · Riel</button>
+        <button type="button" data-m="4" aria-pressed="false">4 · Escenario</button>
+        <button type="button" data-m="5" aria-pressed="false">5 · Zigzag</button>
       </div>
-      <div class="lienzo-metodo revelar">
+      <div class="lienzo-metodo">
+        <div class="dentro">
         <ol class="flujo" data-modelo="1">
           <li tabindex="0" data-i="0"><span class="p in"></span><span class="caja"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg></span><span class="etq"><span class="nn">01</span> <h3>Primer contacto</h3></span><p>Hablamos de cómo lleváis hoy las facturas, los presupuestos y la administración.</p><span class="p out"></span></li>
           <li tabindex="0" data-i="1"><span class="p in"></span><span class="caja"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.2"/><circle cx="18" cy="6" r="2.2"/><circle cx="12" cy="18" r="2.2"/><path d="M8 7l3 9M16 7l-3 9"/></svg></span><span class="etq"><span class="nn">02</span> <h3>Mapeo el negocio</h3></span><p>Veo quién hace cada tarea, con qué herramientas y cuánto tiempo lleva.</p><span class="p out"></span></li>
@@ -475,9 +504,11 @@
           <li tabindex="0" data-i="6"><span class="p in"></span><span class="caja"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8l8-4 8 4v8l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v8"/></svg></span><span class="etq"><span class="nn">07</span> <h3>Entrega</h3></span><p>El piloto se entrega en una semana.</p><span class="p out"></span></li>
           <li tabindex="0" data-i="7"><span class="p in"></span><span class="caja"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3L20 9"/><path d="M20 4v5h-5"/><path d="M20 12a8 8 0 0 1-14 5.3L4 15"/><path d="M4 20v-5h5"/></svg></span><span class="etq"><span class="nn">08</span> <h3>Seguimiento</h3></span><p>Si el piloto funciona, sigue el proyecto completo y después una cuota mensual de 300 a 800 € al mes.</p><span class="p out"></span></li>
         </ol>
+        <div class="escenario" id="escenario" aria-live="polite"><div class="gran" id="e-ico"></div><div class="e-t"><p class="e-n" id="e-n"></p><h3 id="e-h"></h3><p class="e-p" id="e-p"></p></div></div>
         <div class="panel-paso">
           <div class="txt" aria-live="polite"><p class="pn" id="pp-n"></p><h3 id="pp-h"></h3><p class="pd" id="pp-p"></p></div>
           <div class="ctr"><button type="button" id="pp-ant">← Anterior</button><button type="button" class="principal" id="pp-play">Pausar</button><button type="button" id="pp-sig">Siguiente →</button></div>
+        </div>
         </div>
       </div>
     </div>
@@ -800,44 +831,59 @@
       var lis = Array.prototype.slice.call(ol.querySelectorAll("li"));
       var NS = "http://www.w3.org/2000/svg", svg = document.createElementNS(NS, "svg");
       svg.setAttribute("class", "cables"); svg.setAttribute("aria-hidden", "true"); ol.insertBefore(svg, ol.firstChild);
-      var paths = [], cur = 0, play = true, visto = false, timer = null;
+      var paths = [], paquete = null, raf = 0, cur = 0, play = true, visto = false, timer = null;
       var quieto = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       var el = function (id) { return document.getElementById(id); };
       function centro(n, o) { var r = n.getBoundingClientRect(); return [r.left - o.left + r.width / 2, r.top - o.top + r.height / 2]; }
+      function modelo() { return ol.getAttribute("data-modelo"); }
+      function ancho() { return window.innerWidth >= 900; }
       function dibuja() {
-        while (svg.firstChild) svg.removeChild(svg.firstChild); paths = [];
-        var o = ol.getBoundingClientRect();
+        cancelAnimationFrame(raf); while (svg.firstChild) svg.removeChild(svg.firstChild); paths = []; paquete = null;
+        var defs = document.createElementNS(NS, "defs");
+        defs.innerHTML = '<marker id="flecha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1.5L9 5L1 8.5z" fill="#6d8aa6"/></marker>';
+        svg.appendChild(defs);
+        var o = ol.getBoundingClientRect(), m = modelo();
         for (var i = 0; i < lis.length - 1; i++) {
           var a = centro(lis[i].querySelector(".p.out"), o), b = centro(lis[i + 1].querySelector(".p.in"), o);
-          var dx = b[0] - a[0], dy = b[1] - a[1], d;
-          if (Math.abs(dx) < 20 && window.innerWidth >= 900) { d = "M" + a[0] + " " + a[1] + " C" + (a[0] + 70) + " " + a[1] + " " + (b[0] + 70) + " " + b[1] + " " + b[0] + " " + b[1]; }
-          else if (Math.abs(dx) >= Math.abs(dy)) { var m = Math.abs(dx) / 2 * (dx < 0 ? -1 : 1); d = "M" + a[0] + " " + a[1] + " C" + (a[0] + m) + " " + a[1] + " " + (b[0] - m) + " " + b[1] + " " + b[0] + " " + b[1]; }
-          else { var v = dy / 2; d = "M" + a[0] + " " + a[1] + " C" + a[0] + " " + (a[1] + v) + " " + b[0] + " " + (b[1] - v) + " " + b[0] + " " + b[1]; }
+          var dx = b[0] - a[0], dy = b[1] - a[1], d, k;
+          if (!ancho() || m === "5") { k = dy / 2; d = "M" + a[0] + " " + a[1] + " C" + a[0] + " " + (a[1] + k) + " " + b[0] + " " + (b[1] - k) + " " + b[0] + " " + b[1]; }
+          else if (Math.abs(dx) < 20) { k = m === "2" ? 60 : 70; d = "M" + a[0] + " " + a[1] + " C" + (a[0] + k) + " " + a[1] + " " + (b[0] + k) + " " + b[1] + " " + b[0] + " " + b[1]; }
+          else { k = dx / 2; d = "M" + a[0] + " " + a[1] + " C" + (a[0] + k) + " " + a[1] + " " + (b[0] - k) + " " + b[1] + " " + b[0] + " " + b[1]; }
           var p = document.createElementNS(NS, "path"); p.setAttribute("class", "cable"); p.setAttribute("d", d); svg.appendChild(p); paths.push(p);
         }
+        paquete = document.createElementNS(NS, "circle"); paquete.setAttribute("class", "paquete"); paquete.setAttribute("r", "6"); paquete.style.display = "none"; svg.appendChild(paquete);
         pinta();
+      }
+      function viaja() {
+        cancelAnimationFrame(raf);
+        var p = paths[cur - 1]; if (!p || quieto || !paquete) { if (paquete) paquete.style.display = "none"; return; }
+        var L = p.getTotalLength(), t0 = null; paquete.style.display = "";
+        (function paso(t) { if (t0 === null) t0 = t; var u = ((t - t0) % 1300) / 1300, pt = p.getPointAtLength(u * L); paquete.setAttribute("cx", pt.x); paquete.setAttribute("cy", pt.y); raf = requestAnimationFrame(paso); })(performance.now());
       }
       function pinta() {
         lis.forEach(function (li, i) { li.classList.toggle("hecho", i < cur); li.classList.toggle("activo", i === cur); });
         paths.forEach(function (p, i) { p.classList.toggle("hecho", i < cur - 1); p.classList.toggle("vivo", i === cur - 1); });
-        var li = lis[cur];
-        el("pp-n").textContent = "Paso " + (cur + 1) + " de " + lis.length;
-        el("pp-h").textContent = li.querySelector("h3").textContent;
-        el("pp-p").textContent = li.querySelector("p").textContent;
+        var li = lis[cur], t = li.querySelector("h3").textContent, d = li.querySelector("p").textContent;
+        el("pp-n").textContent = "Paso " + (cur + 1) + " de " + lis.length; el("pp-h").textContent = t; el("pp-p").textContent = d;
         el("pp-play").textContent = play ? "Pausar" : "Reproducir";
+        var esc = el("escenario");
+        el("e-n").textContent = "Paso " + String(cur + 1).padStart(2, "0") + " de " + String(lis.length).padStart(2, "0"); el("e-h").textContent = t; el("e-p").textContent = d;
+        el("e-ico").innerHTML = li.querySelector(".caja").innerHTML;
+        esc.classList.remove("cambia"); void esc.offsetWidth; esc.classList.add("cambia");
+        viaja();
       }
       function ir(i) { cur = (i + lis.length) % lis.length; pinta(); }
       function programa() {
-        clearTimeout(timer);
-        if (!play || !visto || quieto) return;
-        timer = setTimeout(function () { ir(cur === lis.length - 1 ? 0 : cur + 1); programa(); }, cur === lis.length - 1 ? 4200 : 3200);
+        clearTimeout(timer); if (!play || !visto || quieto) return;
+        timer = setTimeout(function () { ir(cur === lis.length - 1 ? 0 : cur + 1); programa(); }, cur === lis.length - 1 ? 4200 : 3400);
       }
+      function para() { play = false; clearTimeout(timer); }
       lis.forEach(function (li, i) {
-        li.addEventListener("click", function () { play = false; clearTimeout(timer); ir(i); });
-        li.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); play = false; clearTimeout(timer); ir(i); } });
+        li.addEventListener("click", function () { para(); ir(i); });
+        li.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); para(); ir(i); } });
       });
-      el("pp-ant").addEventListener("click", function () { play = false; clearTimeout(timer); ir(cur - 1); });
-      el("pp-sig").addEventListener("click", function () { play = false; clearTimeout(timer); ir(cur + 1); });
+      el("pp-ant").addEventListener("click", function () { para(); ir(cur - 1); });
+      el("pp-sig").addEventListener("click", function () { para(); ir(cur + 1); });
       el("pp-play").addEventListener("click", function () { play = !play; pinta(); programa(); });
       document.querySelectorAll(".selector-modelo button").forEach(function (b) {
         b.addEventListener("click", function () {
@@ -846,7 +892,7 @@
         });
       });
       if ("IntersectionObserver" in window) {
-        new IntersectionObserver(function (en) { en.forEach(function (e) { if (e.isIntersecting && !visto) { visto = true; cur = 0; pinta(); programa(); } }); }, { threshold: 0.35 }).observe(document.querySelector(".lienzo-metodo"));
+        new IntersectionObserver(function (en) { en.forEach(function (e) { if (e.isIntersecting && !visto) { visto = true; cur = 0; pinta(); programa(); } }); }, { threshold: 0.3 }).observe(document.querySelector(".lienzo-metodo"));
       } else { visto = true; programa(); }
       window.addEventListener("resize", dibuja);
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(dibuja);
