@@ -70,7 +70,7 @@ Las entregas son en una semana, con plantillas y demos reutilizables.
 2. Cabecera: nombre, titular, botones «Ver mis proyectos» y «Hablemos», y el hueco para la foto. Se quitaron los chips de Facturación, Presupuestos, Papeleo y Entregas en una semana.
 3. Vídeo de presentación (hueco).
 4. Servicios («En qué ayudo»): cuatro tarjetas con etiquetas, y debajo las tres fases con sus precios.
-5. Proyectos («Mis proyectos», estilo Carmie Evangelista): filtros Todos, Automatización / IA y flujos, Visualización de datos, Reporting, Excel; y tarjetas numeradas Caso 01, 02 y 03 con tipo, título, descripción y «Ver caso».
+5. Proyectos («Mis proyectos», estilo Carmie Evangelista): filtros Todos, Automatización / IA y flujos, Visualización de datos, Reporting, Excel; y tarjetas numeradas Caso 01 («De la factura en papel a Odoo», sin cifras en la tarjeta; las cifras de 5 h a 1 h van dentro del caso), 02 y 03 con tipo, título, descripción y «Ver caso».
    - Cada caso tiene su página con cuatro bloques: El problema, Lo que construí, El resultado, Herramientas. Caso 01 → `caso-facturas.html` (con el flujo interactivo: Drive → Gemini → Sheets → Excel → aprobación → Odoo). Caso 02 → `caso-chuches.html`. Caso 03 → `caso-aplicacion.html`. En 02 y 03 el hueco de captura o diagrama está marcado como pendiente: no se inventan imágenes.
    - Power BI y Looker van juntos, en una sola tarjeta «en preparación», dentro de «Visualización de datos». Reporting y Excel no tienen casos: el filtro muestra «en preparación».
    - El tipo de «La aplicación creada» no está confirmado: solo aparece en «Todos».
