@@ -99,3 +99,5 @@ Las entregas son en una semana, con plantillas y demos reutilizables.
 - Caso 01: quitado el nodo «Compara con el maestro de precios» del flujo (a petición de Tatiana). Herramientas: opción 2 (logos con nombre, sin recuadro). Pendiente: revisar el paso «Excel al programa de gestión»; la tabla de resultado y el texto del problema aún mencionan el maestro de precios.
 
 - Caso 01 (flujo real según el script v5): Drive → Gemini → Sheets → Apps Script archiva y comprueba → ¿Cuadra todo? Sí: Odoo con PDF, el cliente revisa y aprueba; No: se corrige a mano y vuelve a Drive. Sin nodo Excel. Pendiente: los dos Excel y el agente de WhatsApp no aparecen; texto del problema/resultado aún habla de precios.
+
+- Caso 01: animación elegida = «factura que viaja» (mini documento recorre el flujo en bucle; sin selector). Nodos centrados (icono arriba, texto centrado). «El resultado»: selector temporal con 3 opciones (tabla sin líneas / dos paneles / tarjeta por mejora).

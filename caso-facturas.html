@@ -292,11 +292,6 @@
   .caso .lienzo-caja { position: relative; padding: 0; overflow: hidden; background-color: var(--f-fondo-lienzo); background-image: radial-gradient(var(--f-puntos) 1.2px, transparent 1.4px); background-size: 22px 22px; }
   .caso .lienzo-caja:hover, .caso .caso-panel:hover { transform: none; }
   .caso .lienzo-barra { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 12px; padding: 16px 22px 4px; }
-  .caso .sel-ritmo { display: flex; flex-wrap: wrap; gap: 6px; margin-right: auto; }
-  .caso .sel-ritmo button { font: inherit; font-size: 12.5px; font-weight: var(--f-peso); color: var(--f-su); background: rgba(255,255,255,.85); border: 1px solid var(--f-li); border-radius: 999px; padding: 6px 12px; cursor: pointer; }
-  .caso .sel-ritmo button[aria-pressed="true"] { background: var(--f-bt); border-color: var(--f-bt); color: #fff; }
-  .caso .contador { position: absolute; right: 22px; bottom: 16px; margin: 0; font-size: 13.5px; color: var(--f-su); background: rgba(255,255,255,.9); border: 1px solid var(--f-li); border-radius: 999px; padding: 7px 14px; }
-  .caso .contador b { color: var(--f-tx); font-size: 15px; }
   .caso .lienzo-titulo { font-size: 14px; color: var(--f-su); }
   .caso .lienzo-titulo b { color: var(--f-tx); font-weight: var(--f-peso); }
   .caso .escenarios { display: inline-flex; padding: 4px; gap: 4px; border: 1px solid var(--f-li); border-radius: 999px; background: var(--f-bl); }
@@ -350,6 +345,9 @@
   .caso .nodo .lg svg { width: 100%; height: 100%; display: block; }
   .caso .nodo .lg.insignia { position: absolute; top: -13px; right: -11px; width: 30px; height: 30px; padding: 6px; border-radius: 50%; background: #fff; border: 1px solid var(--f-li); box-shadow: 0 4px 10px -4px rgba(21,48,79,.35); }
   .caso .nodo .lg.insignia.ancho { width: 52px; height: 26px; border-radius: 999px; padding: 6px 10px; right: -4px; }
+  .caso .nodo.centrado { flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 7px; padding: 10px 8px; }
+  .caso .nodo.centrado .tx { align-items: center; }
+  .caso .nodo.centrado.compacto .ic { display: grid; }
   .caso .nodo.vert { flex-direction: column; justify-content: center; text-align: center; gap: 7px; padding: 10px 8px; }
   .caso .nodo.vert .tx { align-items: center; }
   .caso .nodo.compacto .ic { display: none; }
@@ -415,6 +413,27 @@
   .caso .tres .n { display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--f-ch); color: var(--f-tx); font-weight: 700; margin-bottom: 14px; }
   .caso .tres h3 { font-size: 20px; margin-bottom: 8px; }
   .caso .tres p { margin: 0; color: var(--f-su); font-size: 15.5px; }
+  .caso .sel-res { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+  .caso .sel-res button { font: inherit; font-size: 13px; font-weight: var(--f-peso); color: var(--f-su); background: #fff; border: 1px solid var(--f-li); border-radius: 999px; padding: 6px 13px; cursor: pointer; }
+  .caso .sel-res button[aria-pressed="true"] { background: var(--f-bt); border-color: var(--f-bt); color: #fff; }
+  .caso .res .v1, .caso .res .v2, .caso .res .v3 { display: none; }
+  .caso .res[data-res="1"] .v1 { display: block; }
+  .caso .res[data-res="2"] .v2 { display: grid; }
+  .caso .res[data-res="3"] .v3 { display: grid; }
+  .caso .paneles { grid-template-columns: 1fr 1fr; gap: 24px; }
+  .caso .paneles > div { border-radius: 24px; padding: 28px 30px; }
+  .caso .paneles h3 { font-size: 13px; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 14px; }
+  .caso .paneles ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; font-size: 16px; }
+  .caso .panel-antes { background: rgba(255,255,255,.45); border: 1px dashed #b9cfe3; color: var(--f-su); }
+  .caso .panel-antes h3 { color: var(--f-su); }
+  .caso .panel-despues { background: #fff; border: 1px solid var(--f-li); box-shadow: 0 18px 40px -26px rgba(31,70,110,.35); color: var(--f-tx); }
+  .caso .panel-despues h3 { color: var(--f-bt); }
+  .caso .tres-res { grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .caso .tres-res .tarjeta { text-align: center; }
+  .caso .tres-res .ant { margin: 0; color: var(--f-su); font-size: 15px; }
+  .caso .tres-res .fl2 { display: block; margin: 10px 0; color: var(--f-bt); font-size: 20px; }
+  .caso .tres-res .des { margin: 0; color: var(--f-tx); font-size: 17px; }
+  @media (max-width: 820px) { .caso .paneles, .caso .tres-res { grid-template-columns: 1fr; } }
   .caso .comparacion { width: 100%; border-collapse: collapse; font-size: 16px; }
   .caso .comparacion th, .caso .comparacion td { text-align: left; padding: 18px 12px; vertical-align: top; }
   .caso .comparacion th { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--f-su); }
@@ -485,17 +504,6 @@
       <div class="caso-grid">
         <div class="tarjeta lienzo-caja revelar">
           <div class="lienzo-barra">
-            <!-- Selector temporal de ritmo: se quitará cuando Tatiana elija -->
-            <div class="sel-ritmo" role="group" aria-label="Ritmo de la animación">
-              <button type="button" data-r="0" aria-pressed="false">Normal</button>
-              <button type="button" data-r="1" aria-pressed="true">Rápido</button>
-              <button type="button" data-r="2" aria-pressed="false">Muy rápido</button>
-              <button type="button" data-r="3" aria-pressed="false">Varias facturas</button>
-              <button type="button" data-r="4" aria-pressed="false">Factura que viaja</button>
-              <button type="button" data-r="5" aria-pressed="false">Con estela</button>
-              <button type="button" data-r="6" aria-pressed="false">Con contador</button>
-              <button type="button" data-r="7" aria-pressed="false">Solo al pasar el ratón</button>
-            </div>
             <div class="escenarios" role="group" aria-label="Escenario">
               <button type="button" data-esc="ok" aria-pressed="true">Todo correcto</button>
               <button type="button" data-esc="ko" aria-pressed="false">Hay un error</button>
@@ -519,9 +527,15 @@
         </div>
       </div>
 
-      <div class="bloque">
+      <div class="bloque res" data-res="1">
         <h2 class="revelar">El resultado</h2>
-        <div class="tarjeta revelar">
+        <!-- Selector temporal: se quitará cuando Tatiana elija -->
+        <div class="sel-res" role="group" aria-label="Cómo mostrar el resultado">
+          <button type="button" data-v="1" aria-pressed="true">1 · Tabla sin líneas</button>
+          <button type="button" data-v="2" aria-pressed="false">2 · Dos paneles</button>
+          <button type="button" data-v="3" aria-pressed="false">3 · Una tarjeta por mejora</button>
+        </div>
+        <div class="v1 tarjeta revelar">
           <table class="comparacion">
             <thead><tr><th>Antes</th><th>Después</th></tr></thead>
             <tbody>
@@ -531,6 +545,11 @@
             </tbody>
           </table>
         </div>
+        <div class="v2 paneles">
+          <div class="panel-antes"><h3>Antes</h3><ul><li><b>5 h</b> de gestión manual</li><li>Cambios de precio detectados manualmente</li><li>Información almacenada en facturas físicas</li></ul></div>
+          <div class="panel-despues"><h3>Después</h3><ul><li><b>1 h</b> para completar el proceso</li><li><b>Comparación automática</b> con el maestro de precios</li><li><b>Histórico estructurado</b> de compras y precios</li></ul></div>
+        </div>
+        <div class="v3 tres-res"><div class="tarjeta revelar"><p class="ant"><b>5 h</b> de gestión manual</p><span class="fl2" aria-hidden="true">↓</span><p class="des"><b>1 h</b> para completar el proceso</p></div><div class="tarjeta revelar"><p class="ant">Cambios de precio detectados manualmente</p><span class="fl2" aria-hidden="true">↓</span><p class="des"><b>Comparación automática</b> con el maestro de precios</p></div><div class="tarjeta revelar"><p class="ant">Información almacenada en facturas físicas</p><span class="fl2" aria-hidden="true">↓</span><p class="des"><b>Histórico estructurado</b> de compras y precios</p></div></div>
       </div>
 
       <div class="bloque herr">
@@ -659,10 +678,10 @@
     function disposicion(W, movil) {
       var P = {}, H, i;
       if (!movil) {
-        var cw = W / 7, w = Math.min(152, cw - 52), h = 88;
+        var cw = W / 7, w = Math.min(152, cw - 52), h = 104;
         PRINCIPAL.forEach(function (id, k) { P[id] = { x: cw * (k + 0.5) - w / 2, y: 34, w: w, h: h }; });
-        P.corregir = { x: P.decision.x, y: 196, w: w, h: h };
-        H = 304;
+        P.corregir = { x: P.decision.x, y: 212, w: w, h: h };
+        H = 336;
       } else {
         var mw = Math.round(W * 0.58), sw = Math.round(W * 0.36), sx = W - sw - Math.round(W * 0.05), hh = 72, gap = 34;
         PRINCIPAL.forEach(function (id, k) { P[id] = { x: 0, y: 6 + k * (hh + gap), w: mw, h: hh }; });
@@ -739,7 +758,7 @@
         var lg = d.logo ? LOGOS[d.logo] : null;
         var icGen = '<span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + d.ic + '"/></svg></span>';
         var insignia = lg ? '<span class="lg insignia' + (d.logo === "odoo" ? " ancho" : "") + '" title="' + lg.app + '">' + lg.svg + '</span>' : "";
-        var b = el("button", { type: "button", "class": "nodo t-" + d.t + (p.w < 112 ? " compacto" : "") + (p.w >= 146 ? " amplio" : ""), "data-id": id });
+        var b = el("button", { type: "button", "class": "nodo t-" + d.t + (p.w < 112 ? " compacto" : "") + (p.w >= 146 ? " amplio" : "") + (geo.movil ? "" : " centrado"), "data-id": id });
         b.innerHTML = icGen + '<span class="tx"><span class="nm"></span></span>' + insignia;
         b.style.left = p.x + "px"; b.style.top = p.y + "px"; b.style.width = p.w + "px"; b.style.height = p.h + "px";
         b.querySelector(".nm").textContent = d.nm;
@@ -875,17 +894,11 @@
       });
       bucleCascada = requestAnimationFrame(cascadaFrame);
     }
-    var MODOS = {
-      3: { doc: false, estela: false, contador: false, intervalo: 850 },
-      4: { doc: true,  estela: false, contador: false, intervalo: 1500 },
-      5: { doc: false, estela: true,  contador: false, intervalo: 1000 },
-      6: { doc: true,  estela: false, contador: true,  intervalo: 1100 }
-    };
+    var MODOS = { 4: { doc: true, estela: false, contador: false, intervalo: 1500 } };
     function aplicarRitmo(m) {
       cascada = false; hoverModo = false; cancelAnimationFrame(bucleCascada); limpiarPaquetes();
       var cn = caja.querySelector(".contador"); if (cn) cn.remove();
-      document.querySelectorAll(".caso .sel-ritmo button").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-r") === String(m) ? "true" : "false"); });
-      if (MODOS[m]) {
+        if (MODOS[m]) {
         CFG = MODOS[m]; cascada = true; jugando = false; clearTimeout(temporizador);
         if (CFG.contador) {
           total = 0; cn = document.createElement("p"); cn.className = "contador";
@@ -900,21 +913,16 @@
         ritmo = RITMOS[m]; jugando = !reducido; mover(0, false);
       }
     }
-    document.querySelectorAll(".caso .sel-ritmo button").forEach(function (b) {
-      b.addEventListener("click", function () { aplicarRitmo(parseInt(b.getAttribute("data-r"), 10)); });
+    document.querySelectorAll(".caso .sel-res button").forEach(function (b) {
+      b.addEventListener("click", function () {
+        document.querySelectorAll(".caso .sel-res button").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+        b.closest(".res").setAttribute("data-res", b.getAttribute("data-v"));
+      });
     });
-    lienzo.addEventListener("mouseover", function (ev) {
-      if (!hoverModo) return;
-      var n = ev.target.closest && ev.target.closest(".nodo"); if (!n) return;
-      var id = n.getAttribute("data-id"), i = -1, k;
-      for (k = 0; k < seq.length; k++) if (seq[k].n === id) { i = k; break; }
-      if (i >= 0) mover(i, true);
-    });
-    lienzo.addEventListener("mouseleave", function () { if (hoverModo) { mover(seq.length - 1, false); estado(false); } });
-
     pintar();
     mover(0, false);
     botonPlay();
+    aplicarRitmo(4);
     var redim;
     window.addEventListener("resize", function () {
       clearTimeout(redim);
