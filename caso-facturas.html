@@ -284,7 +284,11 @@
   }
 
   /* ===== Caso real: flujo interactivo de facturas ===== */
-  .caso .caso-grid { display: grid; gap: 24px; }
+  .caso { overflow-x: clip; }
+  .caso .caso-grid { display: grid; gap: 0; width: 100vw; margin-left: calc(50% - 50vw); }
+  .caso .caso-grid > .lienzo-caja { border-radius: 0; border-left: 0; border-right: 0; box-shadow: none; }
+  .caso .caso-grid > .caso-panel { width: calc(100% - 64px); max-width: 1076px; margin: 24px auto 0; }
+  @media (max-width: 720px) { .caso .caso-grid > .caso-panel { width: calc(100% - 40px); } }
   .caso .lienzo-caja { padding: 0; overflow: hidden; }
   .caso .lienzo-caja:hover, .caso .caso-panel:hover { transform: none; }
   .caso .lienzo-barra { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 22px; border-bottom: 1px solid var(--f-li); }
@@ -418,10 +422,6 @@
       radial-gradient(46% 55% at 94% 100%, rgba(148, 208, 250, .9), transparent 72%),
       radial-gradient(40% 40% at 55% 100%, rgba(186, 224, 250, .8), transparent 72%);
   }
-  body::after {
-    content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
-    background-image: radial-gradient(rgba(79, 120, 190, .26) 1.3px, transparent 1.7px); background-size: 24px 24px;
-  }
   .hero { background: none; }
 
   @media (max-width: 960px) { .marca small { display: none; } .marca .nombre { grid-row: 1 / span 2; } }
@@ -454,14 +454,8 @@
       <div class="cab revelar">
         <span class="pastilla">Caso 01 · Automatización / IA y flujos</span>
         <h1>De la factura en papel a Odoo</h1>
-        <p class="lead">Cómo pasé el registro de facturas de proveedores de una gestión manual de unas 5 horas a una hora, y cómo lo controlo desde entonces.</p>
+        <p class="lead">Reduje un 80 % el tiempo que el negocio dedicaba a registrar las facturas de proveedores.</p>
       </div>
-      <div class="cifras revelar">
-        <div class="tarjeta"><b>De 5 h a 1 h</b><span>de gestión manual</span></div>
-        <div class="tarjeta"><b>10–15 facturas</b><span>a la semana</span></div>
-        <div class="tarjeta"><b>Hasta 30 líneas</b><span>por factura</span></div>
-      </div>
-
       <div class="bloque">
         <h2 class="revelar">El problema</h2>
         <div class="tarjeta problema revelar">
